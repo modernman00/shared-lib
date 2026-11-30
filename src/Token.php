@@ -45,8 +45,7 @@ class Token extends CheckToken
 
         $baseUrl = rtrim((string) ($_ENV['APP_URL'] ?? ''), '/');
         $verifyRoute = (string) ($data['verifyRoute'] ?? '/manager/verify');
-        $sessId = session_id();
-        $tokenParam = (string) ($_SESSION['token'] ?? ($sessId !== false ? $sessId : ''));
+        $tokenParam = is_string($_SESSION['token'] ?? null) ? $_SESSION['token'] : '';
 
         $emailData = [
             'code' => $deriveToken,
@@ -56,7 +55,8 @@ class Token extends CheckToken
         ];
 
         if (!empty($baseUrl)) {
-            $emailData['verifyUrl'] = "{$baseUrl}{$verifyRoute}?code={$deriveToken}&token={$tokenParam}";
+            $emailData['verifyUrl'] = "{$baseUrl}{$verifyRoute}?code=" . rawurlencode($deriveToken)
+                . ($tokenParam !== '' ? '&token=' . rawurlencode($tokenParam) : '');
         }
 
         $generateEmailArray = ToSendEmail::genEmailArray(
@@ -166,7 +166,14 @@ class Token extends CheckToken
         $ip = Utility::getUserIpAddr();
         $ua = (string) ($_SERVER['HTTP_USER_AGENT'] ?? '');
         $subnet = \Src\Auth\AdminGuardMiddleware::extractSubnet($ip);
-        $secret = (string) ($_ENV['APP_KEY'] ?? $_ENV['JWT_KEY'] ?? 'sovereign-2fa-challenge-salt');
+        $secret = (string) ($_ENV['APP_KEY'] ?? $_ENV['JWT_KEY'] ?? '');
+        if ($secret === '') {
+            $env = strtolower((string) ($_ENV['APP_ENV'] ?? 'production'));
+            if ($env !== 'testing' && PHP_SAPI !== 'cli') {
+                throw new \RuntimeException('Missing APP_KEY or JWT_KEY for 2FA challenge MAC.');
+            }
+            $secret = 'sovereign-2fa-challenge-test-salt';
+        }
         return hash_hmac('sha256', strtolower(trim($email)) . '|' . $subnet . '|' . $ua, $secret);
     }
 
@@ -194,9 +201,9 @@ class Token extends CheckToken
             throw new UnauthorisedException('Cannot verify token. No active verification session.');
         }
 
-        // 1. Enforce strict 15-minute OTP TTL check if timestamp was recorded in session
+        // 1. Enforce strict 15-minute OTP TTL check (fail closed if timestamp is missing)
         $tokenTs = (int) ($_SESSION['auth']['2FA_token_ts'] ?? 0);
-        if ($tokenTs > 0 && (time() - $tokenTs) > self::OTP_TTL_SECONDS) {
+        if ($tokenTs <= 0 || (time() - $tokenTs) > self::OTP_TTL_SECONDS) {
             $updateCode = new Update($_ENV['DB_TABLE_CODE_MGT']);
             $updateCode->updateTable('code', 'LOCKED', 'email', $email);
             unset($_SESSION['auth']['otp_attempts'], $_SESSION['auth']['pendingUser']);

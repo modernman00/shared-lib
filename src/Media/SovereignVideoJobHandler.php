@@ -1703,6 +1703,469 @@ class SovereignVideoJobHandler
         return 'loudnorm=I=-14:TP=-1.0:LRA=11,alimiter=limit=0.891';
     }
 
+    /**
+     * Discover ffmpeg and ffprobe binaries from env or standard system paths.
+     *
+     * @return array{ffmpeg: string|null, ffprobe: string|null}
+     */
+    public static function resolveFfmpegBinaries(): array
+    {
+        $resolve = static function (string $envKey, string $binName): ?string {
+            $envVal = trim((string) ($_ENV[$envKey] ?? getenv($envKey) ?: ''));
+            if ($envVal !== '' && is_executable($envVal)) {
+                return $envVal;
+            }
+            $candidates = [
+                '/opt/homebrew/bin/' . $binName,
+                '/usr/local/bin/' . $binName,
+                '/usr/bin/' . $binName,
+                '/bin/' . $binName,
+            ];
+            foreach ($candidates as $path) {
+                if (is_executable($path)) {
+                    return $path;
+                }
+            }
+            $which = trim((string) @shell_exec('command -v ' . escapeshellarg($binName) . ' 2>/dev/null'));
+            return ($which !== '' && is_executable($which)) ? $which : null;
+        };
+
+        return [
+            'ffmpeg'  => $resolve('FFMPEG_BIN', 'ffmpeg'),
+            'ffprobe' => $resolve('FFPROBE_BIN', 'ffprobe'),
+        ];
+    }
+
+    /**
+     * Probe a local media file's streams and duration via ffprobe.
+     *
+     * @return array{duration: float, width: int, height: int, hasVideo: bool, hasAudio: bool}
+     * @throws ValidationException|\RuntimeException
+     */
+    public static function probeMediaStreams(string $filePath): array
+    {
+        $safePath = self::assertSafeLocalMediaPath($filePath);
+        if (!is_file($safePath)) {
+            throw new \RuntimeException('Media file not found on disk.');
+        }
+
+        $bins = self::resolveFfmpegBinaries();
+        if ($bins['ffprobe'] === null) {
+            throw new \RuntimeException('FFMPEG_UNAVAILABLE: ffprobe binary not found.');
+        }
+
+        $res = self::runProcessWithTimeout([
+            $bins['ffprobe'],
+            '-v', 'quiet',
+            '-print_format', 'json',
+            '-show_format',
+            '-show_streams',
+            $safePath,
+        ], 10);
+
+        if ($res['exitCode'] !== 0) {
+            throw new \RuntimeException('ffprobe failed to inspect media file.');
+        }
+
+        $decoded = json_decode($res['stdout'], true);
+        if (!is_array($decoded)) {
+            throw new \RuntimeException('ffprobe returned invalid JSON.');
+        }
+
+        $hasVideo = false;
+        $hasAudio = false;
+        $width = 0;
+        $height = 0;
+        foreach (($decoded['streams'] ?? []) as $stream) {
+            if (!is_array($stream)) {
+                continue;
+            }
+            $type = (string) ($stream['codec_type'] ?? '');
+            if ($type === 'video' && !$hasVideo) {
+                $hasVideo = true;
+                $width = (int) ($stream['width'] ?? 0);
+                $height = (int) ($stream['height'] ?? 0);
+            } elseif ($type === 'audio') {
+                $hasAudio = true;
+            }
+        }
+
+        $duration = (float) ($decoded['format']['duration'] ?? 0.0);
+        return [
+            'duration' => max(0.0, $duration),
+            'width'    => $width,
+            'height'   => $height,
+            'hasVideo' => $hasVideo,
+            'hasAudio' => $hasAudio,
+        ];
+    }
+
+    /**
+     * Compile a multitrack timeline of local video/photo clips into a real H.264/AAC MP4 master.
+     *
+     * @param array<int, array<string, mixed>> $clips
+     * @param array<string, mixed> $options
+     * @return array{output_path: string, bytes: int, duration_sec: float, clips_compiled: int, width: int, height: int, fps: int}
+     * @throws ValidationException|\RuntimeException
+     */
+    public static function compileTimelineMaster(array $clips, string $outputPath, array $options = []): array
+    {
+        $safeOut = self::assertSafeLocalMediaPath($outputPath);
+        $bins = self::resolveFfmpegBinaries();
+        if ($bins['ffmpeg'] === null || $bins['ffprobe'] === null) {
+            throw new \RuntimeException('FFMPEG_UNAVAILABLE: ffmpeg/ffprobe binaries are not installed on this host.');
+        }
+
+        $fps = in_array((int) ($options['fps'] ?? 30), [24, 30, 60], true) ? (int) ($options['fps'] ?? 30) : 30;
+        $rawW = (int) ($options['width'] ?? 1080);
+        $rawH = (int) ($options['height'] ?? 1920);
+        $dims = self::validateDimensions($rawW, $rawH);
+        $targetW = $dims['width'] - ($dims['width'] % 2);
+        $targetH = $dims['height'] - ($dims['height'] % 2);
+
+        $lutKey = strtolower(trim((string) ($options['color_filter'] ?? 'crisp_natural')));
+        $lutMap = array_merge(self::LUT_PRESETS, [
+            'vibrant_gold'  => self::LUT_PRESETS['heritage_gold'],
+            'royal_cinema'  => self::LUT_PRESETS['cinema_teal_orange'],
+            'afro_sunset'   => self::LUT_PRESETS['heritage_gold'],
+            'champagne_bw'  => 'hue=s=0,eq=contrast=1.15:brightness=0.02',
+            'neon_club'     => 'eq=contrast=1.18:saturation=1.32',
+        ]);
+        $lutFilter = $lutMap[$lutKey] ?? '';
+
+        $outDir = dirname($safeOut);
+        if (!is_dir($outDir) && !@mkdir($outDir, 0755, true) && !is_dir($outDir)) {
+            throw new \RuntimeException('Unable to create render output directory.');
+        }
+
+        $workDir = rtrim(sys_get_temp_dir(), '/') . '/sovereign_render_' . bin2hex(random_bytes(8));
+        if (!@mkdir($workDir, 0700, true) && !is_dir($workDir)) {
+            throw new \RuntimeException('Unable to create temporary render workspace.');
+        }
+
+        $segmentFiles = [];
+        $totalCompiledDur = 0.0;
+        $maxClips = min(25, self::MAX_CLIPS);
+        $maxTotalDuration = 180.0;
+
+        try {
+            $idx = 0;
+            foreach ($clips as $clip) {
+                if ($idx >= $maxClips || $totalCompiledDur >= $maxTotalDuration) {
+                    break;
+                }
+                if (!is_array($clip)) {
+                    continue;
+                }
+                $inPath = trim((string) ($clip['file_path'] ?? ''));
+                if ($inPath === '') {
+                    continue;
+                }
+                $safeIn = self::assertSafeLocalMediaPath($inPath);
+                if (!is_file($safeIn)) {
+                    continue;
+                }
+
+                $mediaType = strtolower(trim((string) ($clip['media_type'] ?? 'video')));
+                $isPhoto = $mediaType === 'photo' || preg_match('/\.(jpe?g|png|webp)$/i', $safeIn) === 1;
+                $trimIn = max(0.0, (float) ($clip['trim_in_sec'] ?? 0.0));
+                $speed = max(0.5, min(2.0, (float) ($clip['speed'] ?? 1.0)));
+                $reqDur = max(1.0, min(45.0, (float) ($clip['duration_sec'] ?? 5.0)));
+
+                $probe = null;
+                if (!$isPhoto) {
+                    $probe = self::probeMediaStreams($safeIn);
+                    if (!$probe['hasVideo']) {
+                        continue;
+                    }
+                    if ($probe['duration'] > 0.2) {
+                        $avail = max(0.5, $probe['duration'] - $trimIn);
+                        $reqDur = min($reqDur, $avail / $speed);
+                    }
+                }
+
+                $reqDur = min($reqDur, max(0.5, $maxTotalDuration - $totalCompiledDur));
+                if ($reqDur < 0.5) {
+                    break;
+                }
+
+                $segPath = sprintf('%s/seg_%03d.mp4', $workDir, $idx);
+                $vfParts = [
+                    sprintf('scale=%d:%d:force_original_aspect_ratio=increase', $targetW, $targetH),
+                    sprintf('crop=%d:%d', $targetW, $targetH),
+                    'setsar=1',
+                    sprintf('fps=%d', $fps),
+                ];
+                if (!$isPhoto && abs($speed - 1.0) > 0.01) {
+                    $vfParts[] = sprintf('setpts=%.4f*PTS', 1.0 / $speed);
+                }
+                if ($lutFilter !== '') {
+                    $vfParts[] = $lutFilter;
+                }
+                $vfParts[] = 'format=yuv420p';
+                $vf = implode(',', $vfParts);
+
+                $cmd = [$bins['ffmpeg'], '-y'];
+                if ($isPhoto) {
+                    $cmd[] = '-loop';
+                    $cmd[] = '1';
+                    $cmd[] = '-t';
+                    $cmd[] = sprintf('%.3f', $reqDur);
+                    $cmd[] = '-i';
+                    $cmd[] = $safeIn;
+                    $cmd[] = '-f';
+                    $cmd[] = 'lavfi';
+                    $cmd[] = '-t';
+                    $cmd[] = sprintf('%.3f', $reqDur);
+                    $cmd[] = '-i';
+                    $cmd[] = 'anullsrc=channel_layout=stereo:sample_rate=48000';
+                    $cmd[] = '-map';
+                    $cmd[] = '0:v:0';
+                    $cmd[] = '-map';
+                    $cmd[] = '1:a:0';
+                } else {
+                    if ($trimIn > 0.0) {
+                        $cmd[] = '-ss';
+                        $cmd[] = sprintf('%.3f', $trimIn);
+                    }
+                    $cmd[] = '-t';
+                    $cmd[] = sprintf('%.3f', $reqDur * $speed);
+                    $cmd[] = '-i';
+                    $cmd[] = $safeIn;
+                    if ($probe !== null && !$probe['hasAudio']) {
+                        $cmd[] = '-f';
+                        $cmd[] = 'lavfi';
+                        $cmd[] = '-t';
+                        $cmd[] = sprintf('%.3f', $reqDur);
+                        $cmd[] = '-i';
+                        $cmd[] = 'anullsrc=channel_layout=stereo:sample_rate=48000';
+                        $cmd[] = '-map';
+                        $cmd[] = '0:v:0';
+                        $cmd[] = '-map';
+                        $cmd[] = '1:a:0';
+                    } else {
+                        $cmd[] = '-map';
+                        $cmd[] = '0:v:0';
+                        $cmd[] = '-map';
+                        $cmd[] = '0:a:0';
+                        $afParts = ['aresample=48000', 'aformat=channel_layouts=stereo'];
+                        if (abs($speed - 1.0) > 0.01) {
+                            $afParts[] = sprintf('atempo=%.3f', $speed);
+                        }
+                        $afParts[] = 'dynaudnorm=f=150:g=15,alimiter=limit=0.891';
+                        $cmd[] = '-af';
+                        $cmd[] = implode(',', $afParts);
+                    }
+                }
+
+                $cmd = array_merge($cmd, [
+                    '-vf', $vf,
+                    '-c:v', 'libx264',
+                    '-preset', 'ultrafast',
+                    '-crf', '22',
+                    '-threads', '2',
+                    '-c:a', 'aac',
+                    '-b:a', '192k',
+                    '-ar', '48000',
+                    '-ac', '2',
+                    '-shortest',
+                    $segPath,
+                ]);
+
+                $segRes = self::runProcessWithTimeout($cmd, 90);
+                if ($segRes['exitCode'] !== 0 || !is_file($segPath) || filesize($segPath) === 0) {
+                    throw new \RuntimeException('FFmpeg segment normalisation failed: ' . mb_substr($segRes['stderr'], -300));
+                }
+
+                $segmentFiles[] = $segPath;
+                $totalCompiledDur += $reqDur;
+                $idx++;
+            }
+
+            if (empty($segmentFiles)) {
+                throw new \RuntimeException('No valid uploaded video or photo clips were found on the timeline to compile.');
+            }
+
+            $rawMasterPath = $workDir . '/raw_master.mp4';
+            $globalPipPath = trim((string) ($options['pip_file_path'] ?? ''));
+            $hasGlobalPip = false;
+            if ($globalPipPath !== '') {
+                $safePip = self::assertSafeLocalMediaPath($globalPipPath);
+                $hasGlobalPip = is_file($safePip);
+                $globalPipPath = $hasGlobalPip ? $safePip : '';
+            }
+
+            $concatTarget = $hasGlobalPip ? $rawMasterPath : $safeOut;
+
+            if (count($segmentFiles) === 1) {
+                $concatCmd = [
+                    $bins['ffmpeg'], '-y',
+                    '-i', $segmentFiles[0],
+                    '-c', 'copy',
+                    '-movflags', '+faststart',
+                    $concatTarget,
+                ];
+            } else {
+                $concatListPath = $workDir . '/concat.txt';
+                $lines = array_map(
+                    static fn (string $p): string => "file '" . str_replace("'", "'\\''", $p) . "'",
+                    $segmentFiles
+                );
+                file_put_contents($concatListPath, implode("\n", $lines) . "\n");
+                $concatCmd = [
+                    $bins['ffmpeg'], '-y',
+                    '-f', 'concat',
+                    '-safe', '0',
+                    '-i', $concatListPath,
+                    '-c', 'copy',
+                    '-movflags', '+faststart',
+                    $concatTarget,
+                ];
+            }
+
+            $concatRes = self::runProcessWithTimeout($concatCmd, 60);
+            if ($concatRes['exitCode'] !== 0 || !is_file($concatTarget) || filesize($concatTarget) === 0) {
+                throw new \RuntimeException('FFmpeg master concatenation failed: ' . mb_substr($concatRes['stderr'], -300));
+            }
+
+            if ($hasGlobalPip) {
+                $pipIsPhoto = preg_match('/\.(jpe?g|png|webp)$/i', $globalPipPath) === 1;
+                $pipW = max(120, (int) round($targetW * 0.28));
+                $pipW -= ($pipW % 2);
+                $pipH = max(120, (int) round($targetH * 0.28));
+                $pipH -= ($pipH % 2);
+
+                $pipCmd = [
+                    $bins['ffmpeg'], '-y',
+                    '-i', $rawMasterPath,
+                ];
+                if ($pipIsPhoto) {
+                    $pipCmd[] = '-loop';
+                    $pipCmd[] = '1';
+                    $pipCmd[] = '-t';
+                    $pipCmd[] = sprintf('%.3f', max(1.0, $totalCompiledDur));
+                } else {
+                    $pipCmd[] = '-stream_loop';
+                    $pipCmd[] = '-1';
+                    $pipCmd[] = '-t';
+                    $pipCmd[] = sprintf('%.3f', max(1.0, $totalCompiledDur));
+                }
+                $pipCmd[] = '-i';
+                $pipCmd[] = $globalPipPath;
+
+                $filterComplex = sprintf(
+                    '[1:v]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,pad=iw+8:ih+8:4:4:color=0xfbbf24[pip];[0:v][pip]overlay=W-w-24:24:shortest=1,format=yuv420p[vout]',
+                    $pipW,
+                    $pipH,
+                    $pipW,
+                    $pipH
+                );
+
+                $pipCmd = array_merge($pipCmd, [
+                    '-filter_complex', $filterComplex,
+                    '-map', '[vout]',
+                    '-map', '0:a:0',
+                    '-c:v', 'libx264',
+                    '-preset', 'ultrafast',
+                    '-crf', '22',
+                    '-threads', '2',
+                    '-c:a', 'copy',
+                    '-movflags', '+faststart',
+                    '-shortest',
+                    $safeOut,
+                ]);
+
+                $pipRes = self::runProcessWithTimeout($pipCmd, 90);
+                @unlink($rawMasterPath);
+                if ($pipRes['exitCode'] !== 0 || !is_file($safeOut) || filesize($safeOut) === 0) {
+                    throw new \RuntimeException('FFmpeg Picture-in-Picture overlay failed: ' . mb_substr($pipRes['stderr'], -300));
+                }
+            }
+
+            return [
+                'output_path'    => $safeOut,
+                'bytes'          => (int) filesize($safeOut),
+                'duration_sec'   => round($totalCompiledDur, 2),
+                'clips_compiled' => count($segmentFiles),
+                'width'          => $targetW,
+                'height'         => $targetH,
+                'fps'            => $fps,
+            ];
+        } finally {
+            foreach ($segmentFiles as $seg) {
+                if (is_file($seg)) {
+                    @unlink($seg);
+                }
+            }
+            if (is_file($workDir . '/concat.txt')) {
+                @unlink($workDir . '/concat.txt');
+            }
+            if (is_dir($workDir)) {
+                @rmdir($workDir);
+            }
+        }
+    }
+
+    /**
+     * Execute a subprocess safely with proc_open (array args, zero shell) and a hard wall-clock timeout.
+     *
+     * @param array<int, string> $command
+     * @return array{exitCode: int, stdout: string, stderr: string}
+     * @throws \RuntimeException
+     */
+    private static function runProcessWithTimeout(array $command, int $timeoutSeconds): array
+    {
+        $descriptors = [
+            0 => ['pipe', 'r'],
+            1 => ['pipe', 'w'],
+            2 => ['pipe', 'w'],
+        ];
+        $proc = @proc_open($command, $descriptors, $pipes);
+        if (!is_resource($proc)) {
+            throw new \RuntimeException('Failed to spawn media subprocess.');
+        }
+
+        fclose($pipes[0]);
+        stream_set_blocking($pipes[1], false);
+        stream_set_blocking($pipes[2], false);
+
+        $stdout = '';
+        $stderr = '';
+        $deadline = microtime(true) + max(1, $timeoutSeconds);
+        $exitCode = -1;
+
+        while (true) {
+            $status = proc_get_status($proc);
+            $stdout .= (string) stream_get_contents($pipes[1]);
+            $stderr .= (string) stream_get_contents($pipes[2]);
+
+            if (!$status['running']) {
+                $exitCode = (int) $status['exitcode'];
+                break;
+            }
+            if (microtime(true) >= $deadline) {
+                proc_terminate($proc, 9);
+                fclose($pipes[1]);
+                fclose($pipes[2]);
+                proc_close($proc);
+                throw new \RuntimeException(sprintf('Media subprocess timed out after %ds.', $timeoutSeconds));
+            }
+            usleep(20000);
+        }
+
+        $stdout .= (string) stream_get_contents($pipes[1]);
+        $stderr .= (string) stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        proc_close($proc);
+
+        return [
+            'exitCode' => $exitCode,
+            'stdout'   => $stdout,
+            'stderr'   => $stderr,
+        ];
+    }
+
     private static function sanitiseOverlayText(string $text): string
     {
         $clean = strip_tags($text);
