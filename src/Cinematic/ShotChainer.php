@@ -70,4 +70,55 @@ final class ShotChainer
 
         return implode(';', $parts);
     }
+
+    /**
+     * Build safe FFmpeg argv arrays to extract keyframe PNG stills at specific timestamps
+     * for automated Step-3 visual inspection (Playwright or AI vision checks). Zero shell execution.
+     *
+     * @param array<int, float|int> $timestampsSec
+     * @return array<int, array<int, string>>
+     * @throws ValidationException
+     */
+    public static function buildKeyframeStillArgs(
+        string $inputPath,
+        array $timestampsSec,
+        string $outputDir,
+        string $prefix = 'still'
+    ): array {
+        if ($timestampsSec === [] || count($timestampsSec) > 12) {
+            throw new ValidationException('Keyframe still extraction requires between 1 and 12 timestamps.');
+        }
+        if (preg_match('/^[A-Za-z0-9_-]{1,32}$/', $prefix) !== 1) {
+            throw new ValidationException('Invalid still filename prefix.');
+        }
+        foreach ([$inputPath, $outputDir] as $p) {
+            if ($p === '' || str_contains($p, "\0") || str_contains($p, '..') || str_starts_with($p, '-')) {
+                throw new ValidationException('Unsafe media path.');
+            }
+        }
+
+        $cleanDir = rtrim($outputDir, DIRECTORY_SEPARATOR);
+        $commands = [];
+        foreach (array_values($timestampsSec) as $idx => $ts) {
+            $sec = (float) $ts;
+            if (!is_finite($sec) || $sec < 0.0 || $sec > ShotRenderer::MAX_FILM_SECONDS) {
+                throw new ValidationException('Keyframe timestamp out of range.');
+            }
+            $outPng = $cleanDir . DIRECTORY_SEPARATOR . sprintf('%s_%02d.png', $prefix, $idx + 1);
+            $commands[] = [
+                '-y',
+                '-ss',
+                sprintf('%.3f', $sec),
+                '-i',
+                $inputPath,
+                '-frames:v',
+                '1',
+                '-update',
+                '1',
+                $outPng,
+            ];
+        }
+
+        return $commands;
+    }
 }

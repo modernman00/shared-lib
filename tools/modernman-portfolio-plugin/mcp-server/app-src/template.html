@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModernMan Portfolio Control</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-primary: var(--color-background-primary, #ffffff);
+      --bg-secondary: var(--color-background-secondary, #f8fafc);
+      --bg-tertiary: var(--color-background-tertiary, #f1f5f9);
+      --text-primary: var(--color-text-primary, #0f172a);
+      --text-secondary: var(--color-text-secondary, #475569);
+      --border-primary: var(--color-border-primary, #cbd5e1);
+      --bg-success: var(--color-background-success, #dcfce7);
+      --text-success: var(--color-text-success, #166534);
+      --bg-warning: var(--color-background-warning, #fef3c7);
+      --text-warning: var(--color-text-warning, #92400e);
+      --bg-danger: var(--color-background-danger, #fee2e2);
+      --text-danger: var(--color-text-danger, #991b1b);
+      --bg-info: var(--color-background-info, #dbeafe);
+      --text-info: var(--color-text-info, #1e40af);
+      --ring-primary: var(--color-ring-primary, #2563eb);
+      --accent: #2563eb;
+      --accent-text: #ffffff;
+      --font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    }
+
+    html[data-theme="dark"] {
+      --bg-primary: var(--color-background-primary, #0f172a);
+      --bg-secondary: var(--color-background-secondary, #1e293b);
+      --bg-tertiary: var(--color-background-tertiary, #334155);
+      --text-primary: var(--color-text-primary, #f8fafc);
+      --text-secondary: var(--color-text-secondary, #cbd5e1);
+      --border-primary: var(--color-border-primary, #334155);
+      --bg-success: var(--color-background-success, #14532d);
+      --text-success: var(--color-text-success, #bbf7d0);
+      --bg-warning: var(--color-background-warning, #78350f);
+      --text-warning: var(--color-text-warning, #fde68a);
+      --bg-danger: var(--color-background-danger, #7f1d1d);
+      --text-danger: var(--color-text-danger, #fecaca);
+      --bg-info: var(--color-background-info, #1e3a8a);
+      --text-info: var(--color-text-info, #bfdbfe);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-family);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-group p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      padding: 12px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .kpi-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-primary);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .search-box:focus-visible,
+    .btn:focus-visible,
+    .pill:focus-visible {
+      outline: 2px solid var(--ring-primary);
+      outline-offset: 2px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-primary);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, filter 0.12s ease, background-color 0.12s ease;
+    }
+
+    .pill:hover:not(:disabled),
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .pill:active:not(:disabled),
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .pill.active,
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn:disabled,
+    .pill:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 12px;
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 12px;
+    }
+
+    .repo-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .repo-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 210px;
+    }
+
+    .repo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .badge-ok { background: var(--bg-success); color: var(--text-success); }
+    .badge-warn { background: var(--bg-warning); color: var(--text-warning); }
+    .badge-err { background: var(--bg-danger); color: var(--text-danger); }
+    .badge-info { background: var(--bg-info); color: var(--text-info); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .panel {
+      padding: 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-primary);
+      border-radius: 8px;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+
+    .panel pre {
+      margin: 6px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+    }
+
+    .banner {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border-primary);
+    }
+
+    .banner-error {
+      background: var(--bg-danger);
+      color: var(--text-danger);
+    }
+
+    .empty-state {
+      padding: 32px 16px;
+      text-align: center;
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border-primary);
+      border-radius: 12px;
+      color: var(--text-secondary);
+    }
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell" id="app-root">
+    <div class="empty-state">Initialising Portfolio Control…</div>
+  </main>
+  <script>/*__INLINE_APP_JS__*/</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "portfolio": {
+      "command": "/opt/homebrew/bin/node",
+      "args": ["${PLUGIN_ROOT}/mcp-server/server.mjs"]
+    }
+  }
+}
