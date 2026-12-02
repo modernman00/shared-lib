@@ -173,29 +173,113 @@ abstract class BaseAdminAuthController
         unset($_COOKIE[$cookieName]);
     }
 
+    /**
+     * Cache of inspected table columns keyed by table name.
+     *
+     * @var array<string, array<int, string>>
+     */
+    private array $columnCache = [];
+
     protected function adminUrl(string $path = ''): string
     {
         return \Src\Utility::adminUrl($path);
     }
 
     /**
+     * Build an absolute admin URL for outbound links (e.g. password reset emails).
+     */
+    protected function buildAbsoluteAdminUrl(string $path = ''): string
+    {
+        $relative = $this->adminUrl($path);
+        $appUrl = trim((string) ($_ENV['APP_URL'] ?? getenv('APP_URL') ?: ''));
+        if ($appUrl !== '' && preg_match('#^https?://#i', $appUrl)) {
+            return rtrim($appUrl, '/') . $relative;
+        }
+
+        $host = trim((string) ($_SERVER['HTTP_HOST'] ?? ''));
+        if ($host !== '') {
+            $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
+                       (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https');
+            $scheme = $isHttps ? 'https' : 'http';
+            return $scheme . '://' . $host . $relative;
+        }
+
+        return $relative;
+    }
+
+    /**
+     * Extract and clear one-time flash messages from the session.
+     *
+     * @return array{formError: string, formSuccess: string}
+     */
+    protected function popFlashMessages(): array
+    {
+        $error = is_string($_SESSION['formError'] ?? null) ? $_SESSION['formError'] : '';
+        $success = is_string($_SESSION['formSuccess'] ?? null) ? $_SESSION['formSuccess'] : '';
+        unset($_SESSION['formError'], $_SESSION['formSuccess']);
+
+        return [
+            'formError'   => $error,
+            'formSuccess' => $success,
+        ];
+    }
+
+    /**
+     * True only when the current session was explicitly authenticated through the admin portal.
+     * Prevents regular member sessions (e.g. JWT cookie rehydration) from bypassing /login.
+     */
+    protected function isAdminPortalSession(): bool
+    {
+        $auth = $_SESSION['auth'] ?? null;
+        if (!is_array($auth)) {
+            return false;
+        }
+        if (($auth['type'] ?? '') !== 'super_admin') {
+            return false;
+        }
+        $id = $auth['id'] ?? null;
+        if (!is_scalar($id) || (string) $id === '') {
+            return false;
+        }
+
+        return ($auth['admin_portal'] ?? false) === true || ($auth['2fa_passed'] ?? false) === true;
+    }
+
+    /**
+     * Sanitise a SQL identifier (table or column name) to alphanumeric + underscore.
+     */
+    private function cleanIdentifier(string $identifier): string
+    {
+        return (string) preg_replace('/[^a-zA-Z0-9_]/', '', $identifier);
+    }
+
+    /**
      * Cache and return existing columns for a database table to avoid querying missing columns.
+     *
      * @return array<int, string>
      */
     private function getExistingTableColumns(string $tableName): array
     {
-        static $columnCache = [];
-        if (!isset($columnCache[$tableName])) {
+        if (!isset($this->columnCache[$tableName])) {
             try {
                 $db = Db::connect2();
-                $cleanTable = preg_replace('/[^a-zA-Z0-9_]/', '', $tableName);
-                $stmt = $db->query("SHOW COLUMNS FROM `{$cleanTable}`");
-                $columnCache[$tableName] = $stmt ? $stmt->fetchAll(\PDO::FETCH_COLUMN) : [];
+                $cleanTable = $this->cleanIdentifier($tableName);
+                if ($db->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'sqlite') {
+                    $stmt = $db->query("PRAGMA table_info(`{$cleanTable}`)");
+                    $rows = $stmt ? $stmt->fetchAll(\PDO::FETCH_ASSOC) : [];
+                    $this->columnCache[$tableName] = array_values(array_filter(array_map(
+                        static fn (array $row): string => (string) ($row['name'] ?? ''),
+                        $rows
+                    )));
+                } else {
+                    $stmt = $db->query("SHOW COLUMNS FROM `{$cleanTable}`");
+                    $this->columnCache[$tableName] = $stmt ? $stmt->fetchAll(\PDO::FETCH_COLUMN) : [];
+                }
             } catch (\Throwable) {
-                $columnCache[$tableName] = [];
+                $this->columnCache[$tableName] = [];
             }
         }
-        return $columnCache[$tableName];
+        return $this->columnCache[$tableName];
     }
 
     private function buildAdminSelectQuery(): array
@@ -210,13 +294,24 @@ abstract class BaseAdminAuthController
             if (!empty($existingCols) && !in_array($dbColumn, $existingCols, true)) {
                 continue;
             }
-            $selectParts[] = "`{$dbColumn}` AS `{$alias}`";
+            $cleanCol = $this->cleanIdentifier((string) $dbColumn);
+            $cleanAlias = $this->cleanIdentifier((string) $alias);
+            if ($cleanCol !== '' && $cleanAlias !== '') {
+                $selectParts[] = "`{$cleanCol}` AS `{$cleanAlias}`";
+            }
         }
 
         $selectClause = implode(', ', $selectParts);
-        $cleanTable = preg_replace('/[^a-zA-Z0-9_]/', '', $tableName);
-        $emailCol = preg_replace('/[^a-zA-Z0-9_]/', '', (string)$columnMap['email']);
-        $query = "SELECT {$selectClause} FROM `{$cleanTable}` WHERE `{$emailCol}` = ? LIMIT 1";
+        $cleanTable = $this->cleanIdentifier($tableName);
+        $emailCol = $this->cleanIdentifier((string) ($columnMap['email'] ?? 'email'));
+        $typeCol = $this->cleanIdentifier((string) ($columnMap['type'] ?? 'type'));
+
+        $orderBy = '';
+        if ($typeCol !== '' && (empty($existingCols) || in_array((string) ($columnMap['type'] ?? 'type'), $existingCols, true))) {
+            $orderBy = " ORDER BY (`{$typeCol}` = 'super_admin') DESC";
+        }
+
+        $query = "SELECT {$selectClause} FROM `{$cleanTable}` WHERE `{$emailCol}` = ?{$orderBy} LIMIT 1";
 
         return ['query' => $query, 'columnMap' => $columnMap];
     }
@@ -360,10 +455,13 @@ abstract class BaseAdminAuthController
         try {
             $db = Db::connect2();
             $columnMap = $this->getAdminColumnMap();
-            $tableName = $this->getAdminTableName();
+            $tableName = $this->cleanIdentifier($this->getAdminTableName());
+            $stepCol = $this->cleanIdentifier((string) ($columnMap['totp_last_used_step'] ?? 'totp_last_used_step'));
+            $emailCol = $this->cleanIdentifier((string) ($columnMap['email'] ?? 'email'));
+            $typeCol = $this->cleanIdentifier((string) ($columnMap['type'] ?? 'type'));
 
             $stmt = $db->prepare(
-                "SELECT {$columnMap['totp_last_used_step']} FROM {$tableName} WHERE {$columnMap['email']} = ? LIMIT 1"
+                "SELECT `{$stepCol}` FROM `{$tableName}` WHERE `{$emailCol}` = ? AND `{$typeCol}` = 'super_admin' LIMIT 1"
             );
             $stmt->execute([$email]);
             $lastStep = $stmt->fetchColumn();
@@ -372,8 +470,13 @@ abstract class BaseAdminAuthController
                 return false;
             }
 
-            $query = sprintf('UPDATE %s SET %s = ? WHERE %s = ?',
-                $tableName, $columnMap['totp_last_used_step'], $columnMap['email']);
+            $query = sprintf(
+                "UPDATE `%s` SET `%s` = ? WHERE `%s` = ? AND `%s` = 'super_admin'",
+                $tableName,
+                $stepCol,
+                $emailCol,
+                $typeCol
+            );
             $db->prepare($query)->execute([$currentStep, $email]);
         } catch (\Throwable) {}
 
@@ -384,16 +487,23 @@ abstract class BaseAdminAuthController
     {
         $this->enforceIpFilter();
 
-        if (isset($_SESSION['auth']) && ($_SESSION['auth']['type'] ?? '') === 'super_admin') {
+        if ($this->isAdminPortalSession()) {
             if (!empty($_SESSION['auth']['2fa_passed'])) {
                 redirect($this->getDashboardUrl());
                 return;
             }
-            redirect($this->adminUrl('2fa'));
+            if (!empty($_SESSION['auth']['totp_enabled'])) {
+                redirect($this->adminUrl('2fa'));
+                return;
+            }
+            redirect($this->adminUrl('2fa/setup'));
             return;
         }
 
-        view('admin.auth.login', ['adminPrefix' => $this->adminUrl('')]);
+        view('admin.auth.login', array_merge(
+            ['adminPrefix' => $this->adminUrl('')],
+            $this->popFlashMessages()
+        ));
     }
 
     public function login(): void
@@ -449,27 +559,33 @@ abstract class BaseAdminAuthController
         }
 
         $this->clearFailedAttempts($email);
-        session_regenerate_id(true);
+        if (session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
+            session_regenerate_id(true);
+        }
 
         $names = $this->resolveAdminDisplayName($user);
+        $totpRequired = filter_var($_ENV['ADMIN_TOTP_REQUIRED'] ?? true, FILTER_VALIDATE_BOOLEAN);
+        $totpEnabled  = !empty($user['totp_enabled']) && !empty($user['totp_secret']);
+        $fingerprint  = $this->generateFingerprint(
+            $this->getClientIp(),
+            (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')
+        );
 
-        $_SESSION['id'] = $user['id'];
+        $_SESSION['id'] = (string) $user['id'];
+        $_SESSION['admin_fingerprint'] = $fingerprint;
+        $_SESSION['admin_login_at'] = time();
         $_SESSION['auth'] = [
-            'id'           => $user['id'],
-            'identifyCust' => $user['id'],
-            'email'        => $user['email'],
+            'id'           => (string) $user['id'],
+            'identifyCust' => (string) $user['id'],
+            'email'        => (string) $user['email'],
             'firstName'    => $names['firstName'],
             'lastName'     => $names['lastName'],
             'type'         => 'super_admin',
+            'admin_portal' => true,
+            'totp_enabled' => $totpEnabled,
             '2fa_passed'   => false,
-            'fingerprint'  => $this->generateFingerprint(
-                $this->getClientIp(),
-                (string) ($_SERVER['HTTP_USER_AGENT'] ?? '')
-            ),
+            'fingerprint'  => $fingerprint,
         ];
-
-        $totpRequired = filter_var($_ENV['ADMIN_TOTP_REQUIRED'] ?? true, FILTER_VALIDATE_BOOLEAN);
-        $totpEnabled  = !empty($user['totp_enabled']) && !empty($user['totp_secret']);
 
         if (!$totpRequired && !$totpEnabled) {
             $_SESSION['auth']['2fa_passed'] = true;
@@ -499,7 +615,7 @@ abstract class BaseAdminAuthController
     {
         $this->enforceIpFilter();
 
-        if (!isset($_SESSION['auth']) || ($_SESSION['auth']['type'] ?? '') !== 'super_admin') {
+        if (!$this->isAdminPortalSession()) {
             redirect($this->adminUrl('login'));
             return;
         }
@@ -508,13 +624,17 @@ abstract class BaseAdminAuthController
         try {
             $db   = Db::connect2();
             $columnMap = $this->getAdminColumnMap();
-            $tableName = $this->getAdminTableName();
+            $tableName = $this->cleanIdentifier($this->getAdminTableName());
+            $totpEnabledCol = $this->cleanIdentifier((string) ($columnMap['totp_enabled'] ?? 'totp_enabled'));
+            $emailCol = $this->cleanIdentifier((string) ($columnMap['email'] ?? 'email'));
+            $typeCol = $this->cleanIdentifier((string) ($columnMap['type'] ?? 'type'));
 
             $stmt = $db->prepare(
-                "SELECT {$columnMap['totp_enabled']} FROM {$tableName} WHERE {$columnMap['email']} = ? LIMIT 1"
+                "SELECT `{$totpEnabledCol}` FROM `{$tableName}` WHERE `{$emailCol}` = ? AND `{$typeCol}` = 'super_admin' LIMIT 1"
             );
             $stmt->execute([$email]);
             if ((bool) $stmt->fetchColumn()) {
+                $_SESSION['auth']['totp_enabled'] = true;
                 $_SESSION['formError'] = 'Google Authenticator is already configured for this account. Contact support to re-pair.';
                 redirect($this->adminUrl('2fa'));
                 return;
@@ -529,18 +649,18 @@ abstract class BaseAdminAuthController
         $provisioningUri = TotpService::getProvisioningUri($email, $secret, $this->getAppName());
         $qrCodeSvg       = TotpService::getQrCodeDataUri($provisioningUri);
 
-        view('admin.auth.twoFactorSetup', [
+        view('admin.auth.twoFactorSetup', array_merge([
             'secret'      => $secret,
             'qrCodeSvg'   => $qrCodeSvg,
             'adminPrefix' => $this->adminUrl(''),
-        ]);
+        ], $this->popFlashMessages()));
     }
 
     public function save2faSetup(): void
     {
         $this->enforceIpFilter();
 
-        if (!isset($_SESSION['auth']) || ($_SESSION['auth']['type'] ?? '') !== 'super_admin') {
+        if (!$this->isAdminPortalSession()) {
             redirect($this->adminUrl('login'));
             return;
         }
@@ -563,10 +683,21 @@ abstract class BaseAdminAuthController
 
         $db = Db::connect2();
         $columnMap = $this->getAdminColumnMap();
-        $tableName = $this->getAdminTableName();
+        $tableName = $this->cleanIdentifier($this->getAdminTableName());
+        $totpSecretCol = $this->cleanIdentifier((string) ($columnMap['totp_secret'] ?? 'totp_secret'));
+        $totpEnabledCol = $this->cleanIdentifier((string) ($columnMap['totp_enabled'] ?? 'totp_enabled'));
+        $emailCol = $this->cleanIdentifier((string) ($columnMap['email'] ?? 'email'));
+        $typeCol = $this->cleanIdentifier((string) ($columnMap['type'] ?? 'type'));
 
         $db->prepare(
-            sprintf('UPDATE %s SET %s = ?, %s = 1 WHERE %s = ?', $tableName, $columnMap['totp_secret'], $columnMap['totp_enabled'], $columnMap['email'])
+            sprintf(
+                "UPDATE `%s` SET `%s` = ?, `%s` = 1 WHERE `%s` = ? AND `%s` = 'super_admin'",
+                $tableName,
+                $totpSecretCol,
+                $totpEnabledCol,
+                $emailCol,
+                $typeCol
+            )
         )->execute([$secret, $email]);
 
         unset($_SESSION['auth']['temp_totp_secret']);
@@ -574,6 +705,7 @@ abstract class BaseAdminAuthController
         if ($userId !== '') {
             self::issue2faTrustCookie($userId, $email);
         }
+        $_SESSION['auth']['totp_enabled'] = true;
         $_SESSION['auth']['2fa_passed'] = true;
 
         $this->logAudit($email, 'Super admin enabled and verified Google Authenticator 2FA (7-day device trust enabled)');
@@ -585,7 +717,7 @@ abstract class BaseAdminAuthController
     {
         $this->enforceIpFilter();
 
-        if (!isset($_SESSION['auth']) || ($_SESSION['auth']['type'] ?? '') !== 'super_admin') {
+        if (!$this->isAdminPortalSession()) {
             redirect($this->adminUrl('login'));
             return;
         }
@@ -597,6 +729,29 @@ abstract class BaseAdminAuthController
 
         $email = (string) ($_SESSION['auth']['email'] ?? '');
         $userId = (string) ($_SESSION['auth']['id'] ?? '');
+
+        try {
+            $db = Db::connect2();
+            $columnMap = $this->getAdminColumnMap();
+            $tableName = $this->cleanIdentifier($this->getAdminTableName());
+            $totpEnabledCol = $this->cleanIdentifier((string) ($columnMap['totp_enabled'] ?? 'totp_enabled'));
+            $totpSecretCol = $this->cleanIdentifier((string) ($columnMap['totp_secret'] ?? 'totp_secret'));
+            $emailCol = $this->cleanIdentifier((string) ($columnMap['email'] ?? 'email'));
+            $typeCol = $this->cleanIdentifier((string) ($columnMap['type'] ?? 'type'));
+
+            $stmt = $db->prepare(
+                "SELECT `{$totpEnabledCol}` AS totp_enabled, `{$totpSecretCol}` AS totp_secret
+                 FROM `{$tableName}` WHERE `{$emailCol}` = ? AND `{$typeCol}` = 'super_admin' LIMIT 1"
+            );
+            $stmt->execute([$email]);
+            $totpRow = $stmt->fetch(\PDO::FETCH_ASSOC);
+            if ($totpRow && (empty($totpRow['totp_enabled']) || empty($totpRow['totp_secret']))) {
+                $_SESSION['auth']['totp_enabled'] = false;
+                redirect($this->adminUrl('2fa/setup'));
+                return;
+            }
+        } catch (\Throwable) {}
+
         if ($email !== '' && $userId !== '' && self::verify2faTrustCookie($userId, $email)) {
             $_SESSION['auth']['2fa_passed'] = true;
             $this->logAudit($email, 'Passed TOTP 2FA via 7-day trusted device token');
@@ -604,14 +759,17 @@ abstract class BaseAdminAuthController
             return;
         }
 
-        view('admin.auth.twoFactor', ['adminPrefix' => $this->adminUrl('')]);
+        view('admin.auth.twoFactor', array_merge(
+            ['adminPrefix' => $this->adminUrl('')],
+            $this->popFlashMessages()
+        ));
     }
 
     public function verify2fa(): void
     {
         $this->enforceIpFilter();
 
-        if (!isset($_SESSION['auth']) || ($_SESSION['auth']['type'] ?? '') !== 'super_admin') {
+        if (!$this->isAdminPortalSession()) {
             redirect($this->adminUrl('login'));
             return;
         }
@@ -621,10 +779,13 @@ abstract class BaseAdminAuthController
 
         $db   = Db::connect2();
         $columnMap = $this->getAdminColumnMap();
-        $tableName = $this->getAdminTableName();
+        $tableName = $this->cleanIdentifier($this->getAdminTableName());
+        $totpSecretCol = $this->cleanIdentifier((string) ($columnMap['totp_secret'] ?? 'totp_secret'));
+        $emailCol = $this->cleanIdentifier((string) ($columnMap['email'] ?? 'email'));
+        $typeCol = $this->cleanIdentifier((string) ($columnMap['type'] ?? 'type'));
 
         $stmt = $db->prepare(
-            "SELECT {$columnMap['totp_secret']} FROM {$tableName} WHERE {$columnMap['email']} = ? LIMIT 1"
+            "SELECT `{$totpSecretCol}` FROM `{$tableName}` WHERE `{$emailCol}` = ? AND `{$typeCol}` = 'super_admin' LIMIT 1"
         );
         $stmt->execute([$email]);
         $secret = $stmt->fetchColumn();
@@ -657,7 +818,10 @@ abstract class BaseAdminAuthController
     public function showForgotPassword(): void
     {
         $this->enforceIpFilter();
-        view('admin.auth.forgotPassword', ['adminPrefix' => $this->adminUrl('')]);
+        view('admin.auth.forgotPassword', array_merge(
+            ['adminPrefix' => $this->adminUrl('')],
+            $this->popFlashMessages()
+        ));
     }
 
     public function sendResetLink(): void
@@ -671,30 +835,139 @@ abstract class BaseAdminAuthController
             return;
         }
 
+        try {
+            \Src\Limiter::limit('admin_forgot:' . $this->getClientIp(), 'login');
+        } catch (\Throwable) {
+            $_SESSION['formError'] = 'Too many password reset requests. Please wait a few minutes and try again.';
+            redirect($this->adminUrl('forgot-password'));
+            return;
+        }
+
         $db   = Db::connect2();
         $columnMap = $this->getAdminColumnMap();
-        $tableName = $this->getAdminTableName();
+        $tableName = $this->cleanIdentifier($this->getAdminTableName());
+        $existingCols = $this->getExistingTableColumns($tableName);
+
+        $idCol = $this->cleanIdentifier((string) ($columnMap['id'] ?? 'id'));
+        $emailCol = $this->cleanIdentifier((string) ($columnMap['email'] ?? 'email'));
+        $typeCol = $this->cleanIdentifier((string) ($columnMap['type'] ?? 'type'));
+        $resetTokenCol = $this->cleanIdentifier((string) ($columnMap['reset_token'] ?? 'reset_token'));
+        $resetExpiresCol = $this->cleanIdentifier((string) ($columnMap['reset_token_expires_at'] ?? 'reset_token_expires_at'));
+
+        if ($existingCols !== [] && (!in_array($resetTokenCol, $existingCols, true) || !in_array($resetExpiresCol, $existingCols, true))) {
+            error_log("[AdminAuth] Missing password reset columns on table {$tableName}");
+            $_SESSION['formError'] = 'Password recovery is not configured for this environment. Please contact support.';
+            redirect($this->adminUrl('forgot-password'));
+            return;
+        }
+
+        $selectParts = [
+            "`{$idCol}` AS `id`",
+            "`{$emailCol}` AS `email`",
+            "`{$typeCol}` AS `type`",
+        ];
+        foreach (['firstName', 'lastName', 'first_name', 'last_name', 'name'] as $nameAlias) {
+            if (!isset($columnMap[$nameAlias])) {
+                continue;
+            }
+            $nameCol = $this->cleanIdentifier((string) $columnMap[$nameAlias]);
+            if ($nameCol !== '' && ($existingCols === [] || in_array($nameCol, $existingCols, true))) {
+                $selectParts[] = "`{$nameCol}` AS `{$nameAlias}`";
+            }
+        }
+        $selectClause = implode(', ', $selectParts);
 
         $stmt = $db->prepare(
-            "SELECT {$columnMap['id']} AS id, {$columnMap['email']} AS email, {$columnMap['type']} AS type
-             FROM {$tableName} WHERE {$columnMap['email']} = ? LIMIT 1"
+            "SELECT {$selectClause} FROM `{$tableName}` WHERE `{$emailCol}` = ? AND `{$typeCol}` = 'super_admin' LIMIT 1"
         );
         $stmt->execute([$email]);
         $user = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         if ($user && ($user['type'] ?? '') === 'super_admin') {
-            $token   = bin2hex(random_bytes(32));
-            $expires = date('Y-m-d H:i:s', time() + 3600);
+            $rawToken  = bin2hex(random_bytes(32));
+            $tokenHash = hash('sha256', $rawToken);
+            $expires   = date('Y-m-d H:i:s', time() + 3600);
 
             $db->prepare(
-                sprintf('UPDATE %s SET %s = ?, %s = ? WHERE %s = ?', $tableName, $columnMap['reset_token'], $columnMap['reset_token_expires_at'], $columnMap['email'])
-            )->execute([$token, $expires, $email]);
+                sprintf(
+                    'UPDATE `%s` SET `%s` = ?, `%s` = ? WHERE `%s` = ? AND `%s` = ?',
+                    $tableName,
+                    $resetTokenCol,
+                    $resetExpiresCol,
+                    $idCol,
+                    $emailCol
+                )
+            )->execute([$tokenHash, $expires, (string) $user['id'], $email]);
 
-            $this->logAudit($email, 'Admin password reset link dispatched');
+            $resetUrl = $this->buildAbsoluteAdminUrl(
+                'reset-password?token=' . rawurlencode($rawToken) . '&email=' . rawurlencode($email)
+            );
+            $names = $this->resolveAdminDisplayName($user);
+            $displayName = trim($names['firstName'] . ' ' . $names['lastName']);
+
+            try {
+                $this->dispatchPasswordResetEmail($email, $resetUrl, $displayName !== '' ? $displayName : 'Admin');
+                $this->logAudit($email, 'Admin password reset link dispatched');
+            } catch (\Throwable $e) {
+                error_log('[AdminAuth] Failed to dispatch password reset email for ' . $email . ': ' . $e->getMessage());
+                $this->logAudit($email, 'Admin password reset email dispatch failed');
+            }
         }
 
-        $_SESSION['formSuccess'] = 'If that email belongs to a registered super admin, reset instructions have been dispatched.';
+        $_SESSION['formSuccess'] = 'If that email belongs to a registered super admin, reset instructions have been sent.';
         redirect($this->adminUrl('forgot-password'));
+    }
+
+    /**
+     * Dispatch the admin password reset email. Subclasses may override to use an app-specific template.
+     */
+    protected function dispatchPasswordResetEmail(string $email, string $resetUrl, string $displayName): void
+    {
+        if (!defined('PASS')) {
+            $adminCfg = \Src\data\EmailData::getEmailConfig('admin');
+            if (!empty($adminCfg['username']) && !empty($adminCfg['password']) && !empty($adminCfg['senderEmail'])) {
+                \Src\data\EmailData::defineConstants('admin');
+            } else {
+                $memberCfg = \Src\data\EmailData::getEmailConfig('member');
+                if (!empty($memberCfg['username']) && !empty($memberCfg['password']) && !empty($memberCfg['senderEmail'])) {
+                    \Src\data\EmailData::defineConstants('member');
+                }
+            }
+        }
+
+        $safeAppName = htmlspecialchars($this->getAppName(), ENT_QUOTES, 'UTF-8');
+        $safeName    = htmlspecialchars($displayName, ENT_QUOTES, 'UTF-8');
+        $safeUrl     = htmlspecialchars($resetUrl, ENT_QUOTES, 'UTF-8');
+        $subject     = $this->getAppName() . ' — Password Reset Request';
+
+        $htmlBody = <<<HTML
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>{$safeAppName} — Password Reset</title></head>
+<body style="margin:0;padding:24px;background-color:#f4efe9;font-family:Arial,Helvetica,sans-serif;color:#1c1917;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e7e5e4;border-radius:12px;overflow:hidden;">
+    <tr>
+      <td style="background:#a31621;padding:20px 28px;color:#ffffff;font-size:18px;font-weight:700;">
+        {$safeAppName}
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:28px;font-size:15px;line-height:1.6;">
+        <p style="margin:0 0 16px 0;">Hello {$safeName},</p>
+        <p style="margin:0 0 16px 0;">We received a request to reset the password for your administrator account. Use the button below to choose a new password:</p>
+        <p style="margin:24px 0;text-align:center;">
+          <a href="{$safeUrl}" style="display:inline-block;background:#a31621;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px;">Reset Admin Password</a>
+        </p>
+        <p style="margin:0 0 12px 0;font-size:13px;color:#57534e;">This link will expire in 60 minutes. If you did not request a password reset, you may safely ignore this email.</p>
+        <p style="margin:0;font-size:12px;color:#78716c;word-break:break-all;">If the button does not work, copy and paste this link into your browser:<br><a href="{$safeUrl}" style="color:#a31621;">{$safeUrl}</a></p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+HTML;
+
+        \Src\SendEmail::sendEmail($email, $displayName, $subject, $htmlBody);
     }
 
     public function showResetPassword(): void
@@ -704,21 +977,27 @@ abstract class BaseAdminAuthController
         $token = (string) ($_GET['token'] ?? '');
         $email = (string) ($_GET['email'] ?? '');
 
-        view('admin.auth.resetPassword', [
+        view('admin.auth.resetPassword', array_merge([
             'token'       => $token,
             'email'       => $email,
             'adminPrefix' => $this->adminUrl(''),
-        ]);
+        ], $this->popFlashMessages()));
     }
 
     public function updatePassword(): void
     {
         $this->enforceIpFilter();
 
-        $token          = (string) ($_POST['token'] ?? '');
-        $email          = strtolower(trim((string) ($_POST['email'] ?? '')));
-        $password       = (string) ($_POST['password'] ?? '');
-        $passwordConfirm = (string) ($_POST['password_confirm'] ?? '');
+        $token           = trim((string) ($_POST['token'] ?? ''));
+        $email           = strtolower(trim((string) ($_POST['email'] ?? '')));
+        $password        = (string) ($_POST['password'] ?? '');
+        $passwordConfirm = (string) ($_POST['password_confirm'] ?? $_POST['password_confirmation'] ?? '');
+
+        if ($token === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $_SESSION['formError'] = 'Invalid or expired password reset link.';
+            redirect($this->adminUrl('forgot-password'));
+            return;
+        }
 
         if (strlen($password) < 8) {
             $_SESSION['formError'] = 'Password must be at least 8 characters long.';
@@ -734,14 +1013,32 @@ abstract class BaseAdminAuthController
 
         $db   = Db::connect2();
         $columnMap = $this->getAdminColumnMap();
-        $tableName = $this->getAdminTableName();
+        $tableName = $this->cleanIdentifier($this->getAdminTableName());
+        $existingCols = $this->getExistingTableColumns($tableName);
+
+        $idCol = $this->cleanIdentifier((string) ($columnMap['id'] ?? 'id'));
+        $emailCol = $this->cleanIdentifier((string) ($columnMap['email'] ?? 'email'));
+        $typeCol = $this->cleanIdentifier((string) ($columnMap['type'] ?? 'type'));
+        $passwordCol = $this->cleanIdentifier((string) ($columnMap['password'] ?? 'password'));
+        $resetTokenCol = $this->cleanIdentifier((string) ($columnMap['reset_token'] ?? 'reset_token'));
+        $resetExpiresCol = $this->cleanIdentifier((string) ($columnMap['reset_token_expires_at'] ?? 'reset_token_expires_at'));
+
+        if ($existingCols !== [] && (!in_array($resetTokenCol, $existingCols, true) || !in_array($resetExpiresCol, $existingCols, true))) {
+            error_log("[AdminAuth] Missing password reset columns on table {$tableName}");
+            $_SESSION['formError'] = 'Password recovery is not configured for this environment. Please contact support.';
+            redirect($this->adminUrl('forgot-password'));
+            return;
+        }
+
+        $tokenHash = hash('sha256', $token);
+        $now = date('Y-m-d H:i:s');
 
         $stmt = $db->prepare(
-            "SELECT {$columnMap['id']} AS id, {$columnMap['email']} AS email, {$columnMap['type']} AS type
-             FROM {$tableName}
-             WHERE {$columnMap['email']} = ? AND {$columnMap['reset_token']} = ? AND {$columnMap['reset_token_expires_at']} > NOW() LIMIT 1"
+            "SELECT `{$idCol}` AS id, `{$emailCol}` AS email, `{$typeCol}` AS type
+             FROM `{$tableName}`
+             WHERE `{$emailCol}` = ? AND `{$typeCol}` = 'super_admin' AND `{$resetTokenCol}` = ? AND `{$resetExpiresCol}` > ? LIMIT 1"
         );
-        $stmt->execute([$email, $token]);
+        $stmt->execute([$email, $tokenHash, $now]);
         $user = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         if (!$user || ($user['type'] ?? '') !== 'super_admin') {
@@ -752,11 +1049,23 @@ abstract class BaseAdminAuthController
 
         $newHash = password_hash($password, PASSWORD_BCRYPT);
         $db->prepare(
-            sprintf('UPDATE %s SET %s = ?, %s = NULL, %s = NULL WHERE %s = ?', $tableName, $columnMap['password'], $columnMap['reset_token'], $columnMap['reset_token_expires_at'], $columnMap['id'])
-        )->execute([$newHash, $user['id']]);
+            sprintf(
+                'UPDATE `%s` SET `%s` = ?, `%s` = NULL, `%s` = NULL WHERE `%s` = ? AND `%s` = ?',
+                $tableName,
+                $passwordCol,
+                $resetTokenCol,
+                $resetExpiresCol,
+                $idCol,
+                $emailCol
+            )
+        )->execute([$newHash, (string) $user['id'], $email]);
+
+        try {
+            $db->prepare('DELETE FROM admin_login_attempts WHERE email = ?')->execute([$email]);
+        } catch (\Throwable) {}
 
         $this->logAudit($email, 'Super admin successfully reset password');
-        $_SESSION['formSuccess'] = 'Password reset successfully. Please log in with your new password.';
+        $_SESSION['formSuccess'] = 'Your password has been reset successfully. Please sign in with your new password.';
         redirect($this->adminUrl('login'));
     }
 
