@@ -118,9 +118,17 @@ class PwdRecoveryCodeFunctionality
                 Limiter::$argLimiter?->reset();
                 Limiter::$ipLimiter?->reset();
 
-                // create the codeVerifiedSession and record timestamp for freshness checks
+                // create the codeVerifiedSession and record timestamp + bound email/purpose for freshness & cross-account checks
                 $_SESSION['auth']['codeVerified'] = true;
                 $_SESSION['auth']['codeVerified_ts'] = time();
+                $dataEmail = is_array($data) ? ($data['email'] ?? '') : '';
+                $verifiedEmail = strtolower(trim((string) ($_SESSION['auth']['email'] ?? $dataEmail)));
+                if ($verifiedEmail !== '') {
+                    $_SESSION['auth']['codeVerified_email'] = $verifiedEmail;
+                }
+                $_SESSION['auth']['codeVerified_purpose'] = ($_SESSION['auth']['purpose'] ?? null) === 'password_reset'
+                    ? 'password_reset'
+                    : 'login_2fa';
                 // Session renewal and cleanup post-password reset
                 session_regenerate_id(true);
                 Utility::msgSuccess(200, 'Code verified successfully');

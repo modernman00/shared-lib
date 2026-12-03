@@ -68,10 +68,12 @@ class PasswordResetFunctionalityTest extends TestCase
         $_COOKIE['auth_forgot'] = JWT::encode(['iat' => time(), 'exp' => time() + 600, 'data' => ['email' => $email, 'id' => $id]], self::KEY, 'HS256');
     }
 
-    private function markCodeVerified(): void
+    private function markCodeVerified(string $email = 'user@example.com', string $purpose = 'password_reset'): void
     {
         $_SESSION['auth']['codeVerified'] = true;
         $_SESSION['auth']['codeVerified_ts'] = time();
+        $_SESSION['auth']['codeVerified_email'] = $email;
+        $_SESSION['auth']['codeVerified_purpose'] = $purpose;
     }
 
     private function process(): array
@@ -148,5 +150,34 @@ class PasswordResetFunctionalityTest extends TestCase
 
         $this->assertStringContainsString('SET token_version = token_version + 1 WHERE id = ?', $writes[1]['sql']);
         $this->assertSame(['U42'], $writes[1]['params']);
+    }
+
+    public function testRejectsCrossAccountCodeVerifiedEmailMismatch(): void
+    {
+        $this->markCodeVerified('attacker@example.com', 'password_reset');
+        $this->resetCookieFor('victim@example.com', 'U99');
+        $_POST = ['password' => 'NewPassword123', 'confirm_password' => 'NewPassword123'];
+        $this->recordingDb();
+
+        [$ok, $out] = $this->process();
+
+        $this->assertFalse($ok);
+        $this->assertStringContainsString('Verification challenge does not match this account', $out);
+        $writes = array_values(array_filter($this->queries, static fn ($q) => str_starts_with($q['sql'], 'UPDATE')));
+        $this->assertSame([], $writes, 'No database write may happen when verified email differs from reset JWT');
+    }
+
+    public function testRejectsWrongCodeVerifiedPurpose(): void
+    {
+        $this->markCodeVerified('user@example.com', 'login_2fa');
+        $this->resetCookieFor('user@example.com', 'U42');
+        $_POST = ['password' => 'NewPassword123', 'confirm_password' => 'NewPassword123'];
+        $this->recordingDb();
+
+        [$ok, $out] = $this->process();
+
+        $this->assertFalse($ok);
+        $this->assertStringContainsString('Verification code required or expired', $out);
+        $this->assertSame([], $this->queries, 'No database write may happen when OTP was verified for login_2fa instead of password_reset');
     }
 }

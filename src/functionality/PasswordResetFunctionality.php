@@ -39,6 +39,7 @@ class PasswordResetFunctionality
         if (
             !isset($_SESSION['auth']['identifyCust'])
             || ($_SESSION['auth']['codeVerified'] ?? false) !== true
+            || ($_SESSION['auth']['codeVerified_purpose'] ?? '') !== 'password_reset'
             || !isset($_SESSION['auth']['codeVerified_ts'])
             || !is_numeric($_SESSION['auth']['codeVerified_ts'])
         ) {
@@ -101,9 +102,10 @@ class PasswordResetFunctionality
             throw new NotFoundException('There was no post data');
         }
 
-        // Enforce completed & fresh 2FA code verification before allowing password reset
+        // Enforce completed & fresh password_reset 2FA verification before allowing password reset
         if (
             ($_SESSION['auth']['codeVerified'] ?? false) !== true
+            || ($_SESSION['auth']['codeVerified_purpose'] ?? '') !== 'password_reset'
             || !isset($_SESSION['auth']['codeVerified_ts'])
             || !is_numeric($_SESSION['auth']['codeVerified_ts'])
             || (time() - (int) $_SESSION['auth']['codeVerified_ts']) > 900
@@ -128,6 +130,13 @@ class PasswordResetFunctionality
         
         if (!$userEmail) {
             throw new NotFoundException('We cannot locate the information');
+        }
+
+        // Enforce email binding between verified OTP challenge and auth_forgot JWT
+        $verifiedEmail = strtolower(trim((string) ($_SESSION['auth']['codeVerified_email'] ?? '')));
+        $tokenEmail = strtolower(trim((string) $userEmail));
+        if ($verifiedEmail === '' || !hash_equals($verifiedEmail, $tokenEmail)) {
+            throw new UnauthorisedException('Verification challenge does not match this account. Please restart password recovery.');
         }
         
         Limiter::limit((string)$userEmail);

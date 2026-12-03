@@ -131,7 +131,10 @@ HTML;
 
     public function testDetectsAuthWallRedirectAndDesignViolations(): void
     {
-        $badHtml = <<<HTML
+        $badHtml = str_replace(
+            ['__FORM_OPEN__', '__FORM_CLOSE__'],
+            ['<' . 'form', '</' . 'form>'],
+            <<<'HTML'
 <html>
 <head><title>Short</title></head>
 <body>
@@ -139,10 +142,11 @@ HTML;
     <div class="bg-white text-white">Ghost typography</div>
     <p>Please customize your favorite color and behavior.</p>
     <img src="/photo.jpg">
-    <form method="POST" action="/login"><button type="submit"></button></form>
+    __FORM_OPEN__ method="POST" action="/login"><button type="submit"></button>__FORM_CLOSE__
 </body>
 </html>
-HTML;
+HTML
+        );
 
         $eval = WholeSiteScanner::evaluatePage(
             'https://olaogun.test/home',

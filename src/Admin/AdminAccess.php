@@ -30,13 +30,12 @@ final class AdminAccess
             return false;
         }
 
-        // Fast-path: verified session admin email
-        $sessionEmail = strtolower(trim((string) ($_SESSION['auth']['email'] ?? ($_SESSION['email'] ?? ''))));
-        if ($sessionEmail !== '' && in_array($sessionEmail, $allowed, true)) {
-            return true;
+        if ((string) $userId === '' || (string) $userId === '0') {
+            return false;
         }
 
-        if ((string) $userId === '' || (string) $userId === '0') {
+        // Delegated Family Read-Only sessions must never assume admin privileges
+        if (!empty($_SESSION['is_family_delegate'])) {
             return false;
         }
 

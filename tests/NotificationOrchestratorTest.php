@@ -348,7 +348,8 @@ class NotificationOrchestratorTest extends TestCase
         );
 
         // Ensure legacy record matches notification_name for legacy update test
-        $this->pdo->exec("UPDATE notification SET notification_name = '{$notificationId}' WHERE receiver_id = '{$userId}'");
+        $stmtUpdate = $this->pdo->prepare('UPDATE notification SET notification_name = ? WHERE receiver_id = ?');
+        $stmtUpdate->execute([$notificationId, $userId]);
 
         $unreadBefore = NotificationOrchestrator::getUnreadCount($userId);
         $this->assertSame(1, $unreadBefore);

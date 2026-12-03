@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_scripts_verify_no_env_in_blade_php", "label": "verify_no_env_in_blade.php", "file_type": "code", "source_file": "scripts/verify_no_env_in_blade.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/scripts/verify_no_env_in_blade.php", "table": {"iterator": "RecursiveIteratorIterator"}}}

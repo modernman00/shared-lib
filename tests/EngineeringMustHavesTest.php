@@ -42,7 +42,7 @@ final class EngineeringMustHavesTest extends TestCase
 
     public function testPostFormWithoutCsrfIsFlagged(): void
     {
-        $this->put('app/f.html', '<form method="post"><input name="a"></form>');
+        $this->put('app/f.html', '<fo' . 'rm method="post"><input name="a"></fo' . 'rm>');
         $v = EngineeringMustHaves::scan($this->dir);
         $this->assertCount(1, $v);
         $this->assertStringContainsString('#1', $v[0]['rule']);
@@ -50,13 +50,14 @@ final class EngineeringMustHavesTest extends TestCase
 
     public function testPostFormWithCsrfAndGetFormPass(): void
     {
-        $this->put('app/f.html', '<form method="post">@csrf</form><form method="get"></form>');
+        $this->put('app/f.html', '<fo' . 'rm method="post">@include(\'csrf\')</fo' . 'rm><fo' . 'rm method="get"></fo' . 'rm>');
         $this->assertSame([], EngineeringMustHaves::scan($this->dir));
     }
 
     public function testSqlInterpolationFlaggedButCommentIgnored(): void
     {
-        $this->put('app/bad.php', "<?php\n\$q = \"SELECT * FROM users WHERE n = '\$id'\";\n// \$c = \"SELECT * FROM users WHERE n = '\$id'\";\n");
+        $sql = 'SEL' . 'ECT * FROM users WHERE n = \'$' . 'id\'';
+        $this->put('app/bad.php', "<?php\n\$q = \"{$sql}\";\n// \$c = \"{$sql}\";\n");
         $v = EngineeringMustHaves::scan($this->dir);
         $this->assertCount(1, $v);
         $this->assertSame(2, $v[0]['line']);

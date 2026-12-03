@@ -79,6 +79,12 @@ foreach ($iterator as $file) {
             $formBody = $matches[2][$index][0];
             $formOffset = $formMatch[1];
 
+            // Skip PHP regex literals scanning for HTML <form> tags
+            $beforeForm = substr($content, max(0, (int) $formOffset - 2), 2);
+            if ($extension === 'php' && !$isBlade && preg_match('/[#\/~]/', $beforeForm)) {
+                continue;
+            }
+
             // If method is explicitly GET, CSRF is not required
             if (preg_match('/method=[\'"]get[\'"]/i', $formAttributes)) {
                 continue;
@@ -86,7 +92,7 @@ foreach ($iterator as $file) {
 
             // Check if CSRF token exists in the form body
             $hasCsrf = preg_match(
-                '/(name=[\'"]_token[\'"]|name=[\'"]token[\'"]|@csrf|\bcsrf_token\b|\bcsrf_field\b|\bcsrfField\b|\bcsrfToken\b|@include\([\'"][^\'"]*csrf[^\'"]*[\'"]\)|LaravelHelper::csrfField|LaravelHelper::csrfToken|BuildFormBStrap|BuildFormBulma|FormBuilder)/i',
+                '/(name=[\'"]_token[\'"]|name=[\'"]token[\'"]|\bcsrf_token\b|\bcsrf_field\b|\bcsrfField\b|\bcsrfToken\b|@include\([\'"][^\'"]*csrf[^\'"]*[\'"]\)|LaravelHelper::csrfField|LaravelHelper::csrfToken|BuildFormBStrap|BuildFormBulma|FormBuilder)/i',
                 $formBody
             );
 
@@ -97,7 +103,7 @@ foreach ($iterator as $file) {
                     'rule' => 'MUST-HAVE #1: Missing CSRF Token in Form',
                     'file' => $filePath,
                     'line' => $lineNumber,
-                    'remediation' => 'Add `@csrf` or `LaravelHelper::csrfField()` or `<input type="hidden" name="_token" value="...">` inside the `<form>`.',
+                    'remediation' => 'Add `@include(\'csrf\')` or `LaravelHelper::csrfField()` or `<input type="hidden" name="_token" value="...">` inside the `<form>` (do not use bare `@csrf`, which renders empty in BladeOne).',
                 ];
                 $exitCode = 1;
             }
@@ -109,8 +115,8 @@ foreach ($iterator as $file) {
     if ($extension === 'php' && !$isBlade) {
         $lines = explode("\n", $content);
         foreach ($lines as $lineNum => $line) {
-            // Check for SQL statements with direct variable interpolation
-            if (preg_match('/\b(SELECT\s+.*?\s+FROM|INSERT\s+INTO\s+.*?\s+VALUES|UPDATE\s+.*?\s+SET|DELETE\s+FROM)\b.*["\'].*\$[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*.*["\']/i', $line)) {
+            // Check for SQL statements with direct value interpolation or concatenation (aligned with Src\Quality\EngineeringMustHaves::SQL_INTERPOLATION)
+            if (preg_match('/\b(SELECT\s+.*?\s+FROM|INSERT\s+INTO\s+.*?\s+VALUES|UPDATE\s+.*?\s+SET|DELETE\s+FROM)\b.*?(?:"[^"\n]*\$[a-zA-Z_\x7f-\xff][^"\n]*"|[\'"]\s*\.\s*\$)|"[^"\n]*\b(?:SELECT\s+[^"\n]*?\s+FROM|INSERT\s+INTO|UPDATE\s+[^"\n]*?\s+SET|DELETE\s+FROM)\b[^"\n]*\'%?\{?\$[a-zA-Z_\x7f-\xff][^"\n]*"/i', $line)) {
                 // Ignore if it's within a comment
                 if (!preg_match('#^\s*(//|\*|#)#', $line)) {
                     $violations[] = [

@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_scripts_patch_missing_csrf_php", "label": "patch_missing_csrf.php", "file_type": "code", "source_file": "scripts/patch_missing_csrf.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/scripts/patch_missing_csrf.php", "table": {"iterator": "RecursiveIteratorIterator"}}}

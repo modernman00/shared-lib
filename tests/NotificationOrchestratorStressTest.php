@@ -660,7 +660,9 @@ class NotificationOrchestratorStressTest extends TestCase
         // 1. logDelivery must succeed on first query
         NotificationOrchestrator::logDelivery($notifId, 'web_push', 'sent', 'Delivered via attempted_at');
 
-        $count = (int) $isolatedPdo->query("SELECT COUNT(*) FROM notification_delivery_logs WHERE notification_id = '{$notifId}'")->fetchColumn();
+        $stmt1 = $isolatedPdo->prepare('SELECT COUNT(*) FROM notification_delivery_logs WHERE notification_id = ?');
+        $stmt1->execute([$notifId]);
+        $count = (int) $stmt1->fetchColumn();
         $this->assertSame(1, $count);
 
         // 2. getDeliveryLogs must return rows with both attempted_at AND created_at alias
@@ -695,7 +697,9 @@ class NotificationOrchestratorStressTest extends TestCase
         // 1. logDelivery must catch primary insert exception (no attempted_at) and succeed on created_at fallback
         NotificationOrchestrator::logDelivery($notifId, 'email', 'sent', 'Delivered via legacy created_at fallback');
 
-        $count = (int) $isolatedPdo->query("SELECT COUNT(*) FROM notification_delivery_logs WHERE notification_id = '{$notifId}'")->fetchColumn();
+        $stmt1 = $isolatedPdo->prepare('SELECT COUNT(*) FROM notification_delivery_logs WHERE notification_id = ?');
+        $stmt1->execute([$notifId]);
+        $count = (int) $stmt1->fetchColumn();
         $this->assertSame(1, $count);
 
         // 2. getDeliveryLogs must catch primary select exception (no attempted_at) and succeed on created_at fallback
@@ -825,7 +829,9 @@ class NotificationOrchestratorStressTest extends TestCase
         $resStr = NotificationOrchestrator::markAsRead($notifId, $userId);
         $this->assertTrue($resStr);
 
-        $orchCheck = $this->pdo->query("SELECT status FROM notification_orchestration WHERE id = '{$notifId}'")->fetchColumn();
+        $stmtOrch = $this->pdo->prepare('SELECT status FROM notification_orchestration WHERE id = ?');
+        $stmtOrch->execute([$notifId]);
+        $orchCheck = $stmtOrch->fetchColumn();
         $this->assertSame('read', $orchCheck);
     }
 

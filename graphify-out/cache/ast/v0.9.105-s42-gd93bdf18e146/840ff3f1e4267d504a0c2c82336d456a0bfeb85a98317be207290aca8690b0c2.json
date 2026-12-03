@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_scripts_check_ai_health_php", "label": "check_ai_health.php", "file_type": "code", "source_file": "scripts/check_ai_health.php", "source_location": "L1"}], "edges": [], "raw_calls": [], "php_type_table": {"path": "$graphify-root$/scripts/check_ai_health.php", "table": {"service": "AiHealthCheckService"}}}

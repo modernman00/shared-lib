@@ -28,8 +28,18 @@ class PasswordRecoveryService
 {
     public static function show(string $viewPath): void
     {
-        unset($_SESSION['auth']['2FA_token_ts']);
-        unset($_SESSION['auth']['identifyCust']);
+        if (isset($_SESSION['auth']) && is_array($_SESSION['auth'])) {
+            unset(
+                $_SESSION['auth']['2FA_token_ts'],
+                $_SESSION['auth']['identifyCust'],
+                $_SESSION['auth']['pendingUser'],
+                $_SESSION['auth']['codeVerified'],
+                $_SESSION['auth']['codeVerified_ts'],
+                $_SESSION['auth']['codeVerified_email'],
+                $_SESSION['auth']['codeVerified_purpose']
+            );
+        }
+        $_SESSION['auth']['purpose'] = 'password_reset';
         $value = AuthGateMiddleware::getSessionValue('auth.showLogin');
         if ($value !== null) {
 
@@ -121,12 +131,24 @@ class PasswordRecoveryService
                 throw new NotFoundException('User not found');
             }
 
+            // Clear any prior 2FA / pending login / reset verification flags so another user's codeVerified or pendingUser cannot carry over
+            if (isset($_SESSION['auth']) && is_array($_SESSION['auth'])) {
+                unset(
+                    $_SESSION['auth']['pendingUser'],
+                    $_SESSION['auth']['codeVerified'],
+                    $_SESSION['auth']['codeVerified_ts'],
+                    $_SESSION['auth']['codeVerified_email'],
+                    $_SESSION['auth']['codeVerified_purpose']
+                );
+            }
+
             // create a JWT token (short-lived 15-minute TTL for password recovery)
             $token = JwtHandler::jwtEncodeDataAndSetCookies($user, 'auth_forgot', 900);
 
             // Issue and optionally send recovery token via email and sets sessions $_SESSION['auth']['2FA_token_ts'] and $_SESSION['auth']['identifyCust']
             $pathToSentCodeNotification = $_ENV['PATH_TO_SENT_CODE_NOTIFICATION'];
             Token::generateSendTokenEmail($user, $pathToSentCodeNotification);
+            $_SESSION['auth']['purpose'] = 'password_reset';
 
             self::finaliseRecovery($token, $issueJwt);
             return true;

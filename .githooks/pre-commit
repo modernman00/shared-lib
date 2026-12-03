@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Enforce PHP syntax, zero symlinks, strict_types on new src/ files, and no debug leftovers in staged code.
+# Enable once per clone: git config core.hooksPath .githooks
+set -uo pipefail
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+root="$(git rev-parse --show-toplevel)"
+cd "$root" || exit 1
+
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM 2>/dev/null || true)
+[ -z "$STAGED_FILES" ] && exit 0
+
+FAIL=0
+while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    if [ -L "$f" ]; then
+        echo "❌ Blocked staged symlink (Zero-Symlink Invariant): $f"
+        FAIL=1
+    fi
+    if [[ "$f" == *.php ]] && [ -f "$f" ]; then
+        if ! php -l "$f" >/dev/null 2>&1; then
+            echo "❌ PHP syntax error in staged file: $f"
+            php -l "$f" || true
+            FAIL=1
+        fi
+        if [[ "$f" =~ ^(src|helpers|bin)/ ]] && git diff --cached -U0 -- "$f" 2>/dev/null | grep -E '^\+[^+]' | grep -qE '\b(var_dump|dd|print_r)\s*\('; then
+            echo "❌ Debug statement (var_dump/dd/print_r) staged in: $f"
+            FAIL=1
+        fi
+    fi
+done <<< "$STAGED_FILES"
+
+NEW_SRC_PHP=$(git diff --cached --name-only --diff-filter=A 2>/dev/null | grep -E '^src/.*\.php$' || true)
+while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    if [ -f "$f" ] && ! grep -q "declare(strict_types=1);" "$f"; then
+        echo "❌ New PHP file under src/ missing declare(strict_types=1);: $f"
+        FAIL=1
+    fi
+done <<< "$NEW_SRC_PHP"
+
+exit "$FAIL"

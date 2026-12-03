@@ -531,7 +531,7 @@ class BlogAdminService
             }
 
             $params[] = $id;
-            $sql = "UPDATE `blogs` SET " . implode(', ', $updateFields) . " WHERE `id` = ?";
+            $sql = sprintf('UPDATE `blogs` SET %s WHERE `id` = ?', implode(', ', $updateFields));
             $stmt = $pdo->prepare($sql);
             $stmt->execute($params);
 

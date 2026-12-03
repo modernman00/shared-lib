@@ -110,9 +110,18 @@ class LoginFunctionality
             // Authenticate user, send code and generate JWT tokens if requested
 
             Validator::requireKeys($input, ['email', 'password']);
-// add role to the authentication process
+            // add role to the authentication process
             $input['role'] = $role;
+            if (isset($_SESSION['auth']) && is_array($_SESSION['auth'])) {
+                unset(
+                    $_SESSION['auth']['codeVerified'],
+                    $_SESSION['auth']['codeVerified_ts'],
+                    $_SESSION['auth']['codeVerified_email'],
+                    $_SESSION['auth']['codeVerified_purpose']
+                );
+            }
             $userD = JwtHandler::authenticate($input, $role);
+            $_SESSION['auth']['purpose'] = 'login_2fa';
             
 
             if (!is_array($userD) || (!isset($userD['token']) && !isset($userD['status'])) || !isset($userD['userId'])) {

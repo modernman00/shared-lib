@@ -222,7 +222,8 @@ class DigitalContractEngineTest extends TestCase
         $this->assertSame($recordResult['checksum_sha256'], $verifyResult['computed_hash']);
 
         // 4. Simulate malicious database row modification (tampering with signature data)
-        $this->sqlitePdo->exec("UPDATE contract_signatures SET signature_base64 = 'forged-data' WHERE contract_ref = '{$ref}'");
+        $tamperStmt = $this->sqlitePdo->prepare("UPDATE contract_signatures SET signature_base64 = 'forged-data' WHERE contract_ref = ?");
+        $tamperStmt->execute([$ref]);
 
         $tamperedResult = DigitalContractEngine::verifyStoredSignature($this->sqlitePdo, $ref, $email);
         $this->assertFalse($tamperedResult['verified']);
