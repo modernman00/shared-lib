@@ -48,10 +48,16 @@ for app in "${TARGETS[@]}"; do
         --exclude='node_modules' \
         "$SHARED_JS_LIB/" "$js_pkg_dir/"
 
-    # 3. Public JS assets if the app exposes public/js/universal-poster-engine.js
+    # 3. Public JS & CSS assets synced physically (zero symlinks)
     if [[ -d "$app_path/public/js" ]]; then
-        echo "  📄 Copying public/js/universal-poster-engine.js..."
+        echo "  📄 Copying public/js/universal-poster-engine.js & seasonal-theme.js..."
         cp -f "$SHARED_LIB/helpers/universal-poster-engine.js" "$app_path/public/js/universal-poster-engine.js" 2>/dev/null || true
+        cp -f "$SHARED_LIB/resources/seasonal-theme/seasonal-theme.js" "$app_path/public/js/seasonal-theme.js" 2>/dev/null || true
+    fi
+
+    if [[ -d "$app_path/public/css" ]]; then
+        echo "  🎨 Copying public/css/seasonal-themes.css..."
+        cp -f "$SHARED_LIB/resources/seasonal-theme/seasonal-themes.css" "$app_path/public/css/seasonal-themes.css" 2>/dev/null || true
     fi
 
     echo "  ✅ Physical sync completed for $app"

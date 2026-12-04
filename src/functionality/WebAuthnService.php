@@ -183,6 +183,35 @@ class WebAuthnService
     }
 
     /**
+     * Convert an ASN.1 DER ECDSA signature into fixed-length raw R||S.
+     */
+    private static function derToRawEcdsa(string $der, int $partLen): ?string
+    {
+        $o = 2;
+        if (strlen($der) < 8 || ord($der[1]) & 0x80) {
+            $o = 2 + (ord($der[1]) & 0x7f);
+        }
+        $parts = [];
+        for ($i = 0; $i < 2; $i++) {
+            if (!isset($der[$o + 1]) || ord($der[$o]) !== 0x02) {
+                return null;
+            }
+            $len = ord($der[$o + 1]);
+            $int = substr($der, $o + 2, $len);
+            if (strlen($int) !== $len) {
+                return null;
+            }
+            $int = ltrim($int, "\x00");
+            if (strlen($int) > $partLen) {
+                return null;
+            }
+            $parts[] = str_pad($int, $partLen, "\x00", STR_PAD_LEFT);
+            $o += 2 + $len;
+        }
+        return $parts[0] . $parts[1];
+    }
+
+    /**
      * Verify the WebAuthn signature sent back by the browser.
      */
     public function verifySignature(array $clientData, ?string $storedPublicKey = null): bool
@@ -341,6 +370,17 @@ class WebAuthnService
                 $algorithm = $algManager->get($algId);
             } catch (\Throwable $e) {
                 throw new \Exception("Cryptographic Exception: Unsupported COSE algorithm '{$algId}'.");
+            }
+
+            // WebAuthn assertions carry ECDSA signatures as ASN.1 DER, whereas cose-lib's ECDSA verifier expects
+            // raw R||S. Convert so valid signatures are not rejected.
+            if ($coseKey->type() === \Cose\Key\Key::TYPE_EC2 && strlen($signatureRaw) > 0 && ord($signatureRaw[0]) === 0x30) {
+                $partLen = match ((int) $coseKey->get(\Cose\Key\Ec2Key::DATA_CURVE)) {
+                    \Cose\Key\Ec2Key::CURVE_P384 => 48,
+                    \Cose\Key\Ec2Key::CURVE_P521 => 66,
+                    default => 32,
+                };
+                $signatureRaw = self::derToRawEcdsa($signatureRaw, $partLen) ?? $signatureRaw;
             }
 
             $signedData = $authDataRaw . hash('sha256', (string) $clientDataJsonRaw, true);

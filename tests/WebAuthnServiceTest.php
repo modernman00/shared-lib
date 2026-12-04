@@ -110,4 +110,56 @@ class WebAuthnServiceTest extends TestCase
             ],
         ], 'legacy_non_cose_placeholder');
     }
+
+    public function testDerEncodedEs256AssertionSignatureVerifies(): void
+    {
+        $service = new WebAuthnService();
+        $challengeBytes = random_bytes(32);
+        $_SESSION['webauthn_challenge'] = base64_encode($challengeBytes);
+
+        $b64url = static function (string $raw): string {
+            return rtrim(strtr(base64_encode($raw), '+/', '-_'), '=');
+        };
+
+        $keyPair = openssl_pkey_new([
+            'curve_name' => 'prime256v1',
+            'private_key_type' => OPENSSL_KEYTYPE_EC,
+        ]);
+        $this->assertNotFalse($keyPair);
+        $details = openssl_pkey_get_details($keyPair);
+        $this->assertIsArray($details);
+
+        // Minimal CBOR map for COSE EC2 ES256 public key: {1: 2, 3: -7, -1: 1, -2: x, -3: y}
+        $x = str_pad($details['ec']['x'], 32, "\x00", STR_PAD_LEFT);
+        $y = str_pad($details['ec']['y'], 32, "\x00", STR_PAD_LEFT);
+        $coseBytes = "\xA5"
+            . "\x01\x02"
+            . "\x03\x26"
+            . "\x20\x01"
+            . "\x21\x58\x20" . $x
+            . "\x22\x58\x20" . $y;
+
+        $clientDataJson = (string) json_encode([
+            'type' => 'webauthn.get',
+            'challenge' => $b64url($challengeBytes),
+            'origin' => 'https://iaccountapp.test',
+        ]);
+        $authData = hash('sha256', 'iaccountapp.test', true) . "\x01" . "\x00\x00\x00\x01";
+        $signedData = $authData . hash('sha256', $clientDataJson, true);
+
+        $derSignature = '';
+        $this->assertTrue(openssl_sign($signedData, $derSignature, $keyPair, OPENSSL_ALGO_SHA256));
+
+        $result = $service->verifySignature([
+            'id' => 'cred_es256',
+            'rawId' => 'cred_es256',
+            'response' => [
+                'clientDataJSON' => $b64url($clientDataJson),
+                'authenticatorData' => $b64url($authData),
+                'signature' => $b64url($derSignature),
+            ],
+        ], base64_encode($coseBytes));
+
+        $this->assertTrue($result);
+    }
 }

@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "config/version.php": {
-    "mtime": 1796178782.0221546,
-    "seen": 1796220818.046803,
-    "ast_hash": "5c8b476781b9c12859e22749e59f6a0e",
+    "mtime": 1796260940.8943505,
+    "seen": 1796388009.988671,
+    "ast_hash": "38b8c6b762fdee8a1a39128785b1ea65",
     "semantic_hash": ""
   },
   "deprecated/JWTTokenValidator.php": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "scripts/autonomous_gate.sh": {
-    "mtime": 1796218604.0107396,
-    "seen": 1796220818.04684,
-    "ast_hash": "2022a23b7da4fcef55369749193a1f26",
+    "mtime": 1796251170.2532797,
+    "seen": 1796388009.990138,
+    "ast_hash": "a7f693801e43f1d38906286af8ad67b8",
     "semantic_hash": ""
   },
   "scripts/check_ai_health.php": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "scripts/sync_all_apps_no_symlinks.sh": {
-    "mtime": 1795485511.084009,
-    "seen": 1796220818.046845,
-    "ast_hash": "38c2950c8d501099c469f66f32f1abd0",
+    "mtime": 1796403845.153319,
+    "seen": 1796404122.14589,
+    "ast_hash": "89aa4be1456baed45369b5117365b324",
     "semantic_hash": ""
   },
   "scripts/verify_8_apps_live_integration.php": {
@@ -402,9 +402,9 @@
     "semantic_hash": ""
   },
   "scripts/verify_engineering_must_haves.php": {
-    "mtime": 1794951146.8860776,
-    "seen": 1796220818.0468512,
-    "ast_hash": "165358b1a95d1a1142d193d151a88818",
+    "mtime": 1796252501.2198248,
+    "seen": 1796388009.990361,
+    "ast_hash": "8cd0244d649c083e650696c50e5ac6a7",
     "semantic_hash": ""
   },
   "scripts/verify_explainer_engine_e2e_and_poc.php": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "src/Admin/AdminAccess.php": {
-    "mtime": 1793061256.8799217,
-    "seen": 1796220818.046856,
-    "ast_hash": "b56b62b8f4c5a4a7f552c97c1273ce88",
+    "mtime": 1796254783.9110374,
+    "seen": 1796388009.990454,
+    "ast_hash": "7aa24fdce977bb5985a8266b2198df45",
     "semantic_hash": ""
   },
   "src/Admin/AdminPathGate.php": {
@@ -462,9 +462,9 @@
     "semantic_hash": ""
   },
   "src/Admin/BlogAdminService.php": {
-    "mtime": 1794264434.1744428,
-    "seen": 1796220818.046859,
-    "ast_hash": "cff38f77cb28641596c33aeadf22b5e6",
+    "mtime": 1796252375.9163132,
+    "seen": 1796388009.9905128,
+    "ast_hash": "02fc8ceed6230a595850b304223c09ad",
     "semantic_hash": ""
   },
   "src/Admin/BroadcastService.php": {
@@ -576,9 +576,9 @@
     "semantic_hash": ""
   },
   "src/Auth/BaseAdminAuthController.php": {
-    "mtime": 1792678914.3089359,
-    "seen": 1796220818.046876,
-    "ast_hash": "87fb2747494dad43e740aafb52d3e541",
+    "mtime": 1796251353.0573268,
+    "seen": 1796388009.990836,
+    "ast_hash": "98a3f225f2d69600333e1707366357ad",
     "semantic_hash": ""
   },
   "src/Auth/TotpService.php": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": ""
   },
   "src/functionality/LoginFunctionality.php": {
-    "mtime": 1789676314.9179356,
-    "seen": 1796220818.0470111,
-    "ast_hash": "df6277dfdceaec8602c94ed5d504f04c",
+    "mtime": 1796254774.6916873,
+    "seen": 1796388009.9947882,
+    "ast_hash": "6861f3b32cecea8ce851d0c241b81eb7",
     "semantic_hash": ""
   },
   "src/functionality/LogoutFunctionality.php": {
@@ -1566,21 +1566,21 @@
     "semantic_hash": ""
   },
   "src/functionality/PasswordRecoveryService.php": {
-    "mtime": 1794845709.8482964,
-    "seen": 1796220818.047013,
-    "ast_hash": "2f7036a8823565da987e4c961a711ceb",
+    "mtime": 1796258213.563757,
+    "seen": 1796388009.994808,
+    "ast_hash": "bfac1fc051687e049fe94684de7dd9eb",
     "semantic_hash": ""
   },
   "src/functionality/PasswordResetFunctionality.php": {
-    "mtime": 1794845709.8681657,
-    "seen": 1796220818.047013,
-    "ast_hash": "7e1b413b9e2c474e96c8e039f5519c4a",
+    "mtime": 1796254759.7768643,
+    "seen": 1796388009.9948092,
+    "ast_hash": "04d39e286a404308cf4fc2776fc42fad",
     "semantic_hash": ""
   },
   "src/functionality/PwdRecoveryCodeFunctionality.php": {
-    "mtime": 1795282933.9660094,
-    "seen": 1796220818.047014,
-    "ast_hash": "c3f3198e0da8e50cf7542e49b168baad",
+    "mtime": 1796258215.0408163,
+    "seen": 1796388009.99481,
+    "ast_hash": "2ab33e6baf1a307be45a006d92728efe",
     "semantic_hash": ""
   },
   "src/functionality/SendEmailFunctionality.php": {
@@ -1824,9 +1824,9 @@
     "semantic_hash": ""
   },
   "tests/DigitalContractEngineTest.php": {
-    "mtime": 1794585722.796047,
-    "seen": 1796220818.04705,
-    "ast_hash": "4e5ea587eb1251293568d96618233d62",
+    "mtime": 1796252384.0774908,
+    "seen": 1796388009.995741,
+    "ast_hash": "b83f9d946dc3e4c0f3ad66069ec79e85",
     "semantic_hash": ""
   },
   "tests/EcosystemAdManagerTest.php": {
@@ -1836,9 +1836,9 @@
     "semantic_hash": ""
   },
   "tests/EngineeringMustHavesTest.php": {
-    "mtime": 1791553117.584289,
-    "seen": 1796220818.047051,
-    "ast_hash": "71fdba877e20ead191b36aa7c9f73275",
+    "mtime": 1796252515.512089,
+    "seen": 1796388009.995779,
+    "ast_hash": "73ec6c2bd265a7c193a1c4b2659d3b31",
     "semantic_hash": ""
   },
   "tests/ErrorHandlerTest.php": {
@@ -1986,15 +1986,15 @@
     "semantic_hash": ""
   },
   "tests/NotificationOrchestratorStressTest.php": {
-    "mtime": 1790234110.7368133,
-    "seen": 1796220818.0470731,
-    "ast_hash": "0ddd3ca610c218cbc585fc31c5d67f5b",
+    "mtime": 1796252380.7535703,
+    "seen": 1796388009.996408,
+    "ast_hash": "ee89466cb0dd60f15eb677197e7fc194",
     "semantic_hash": ""
   },
   "tests/NotificationOrchestratorTest.php": {
-    "mtime": 1790233499.192766,
-    "seen": 1796220818.047074,
-    "ast_hash": "417564be016fc6b25ad4472e2003e00d",
+    "mtime": 1796252382.2238452,
+    "seen": 1796388009.9964092,
+    "ast_hash": "46d167c38a08c885f95b1fd1a962bd23",
     "semantic_hash": ""
   },
   "tests/NumberTwoWordsTest.php": {
@@ -2130,9 +2130,9 @@
     "semantic_hash": ""
   },
   "tests/Src/functionality/PasswordResetFunctionalityTest.php": {
-    "mtime": 1794846064.5509205,
-    "seen": 1796220818.047096,
-    "ast_hash": "078c94ad9cb7592151bb75f05e18a4d5",
+    "mtime": 1796255263.4004712,
+    "seen": 1796388009.996871,
+    "ast_hash": "b9586e20d8ebc0fd7f9274d2bbae4530",
     "semantic_hash": ""
   },
   "tests/Src/functionality/SignInTest.php": {
@@ -2232,9 +2232,9 @@
     "semantic_hash": ""
   },
   "tests/WholeSiteScannerTest.php": {
-    "mtime": 1793902298.4464886,
-    "seen": 1796220818.0471098,
-    "ast_hash": "b437fd7b3971b19caa0c225cee213b0b",
+    "mtime": 1796252425.4379115,
+    "seen": 1796388009.997293,
+    "ast_hash": "7c71e5070a8816918223983dc8914e9e",
     "semantic_hash": ""
   },
   "tests/WorldEngine/WorldEngineStudioTest.php": {
@@ -2784,9 +2784,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1796220516.5905406,
-    "seen": 1796220818.0471911,
-    "ast_hash": "642220127ff030e639f8b13d27e23be6",
+    "mtime": 1796245696.5498312,
+    "seen": 1796388009.999105,
+    "ast_hash": "fe6908778e943ec2d0761d4c3eb12a77",
     "semantic_hash": ""
   },
   "CI_CD_SETUP.md": {
@@ -2814,9 +2814,9 @@
     "semantic_hash": ""
   },
   "bank-statement-checker.html": {
-    "mtime": 1794354729.722578,
-    "seen": 1796220818.047195,
-    "ast_hash": "2614632636adf29df155aa1985a0c07f",
+    "mtime": 1796252450.3986275,
+    "seen": 1796388009.999168,
+    "ast_hash": "207eaee23b56bb5634678bc684871443",
     "semantic_hash": ""
   },
   "docs/audit/EXPLAINER_ENGINE_RED_TEAM_AUDIT.md": {
@@ -2922,45 +2922,45 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1794354772.0983157,
-    "seen": 1796220818.047211,
-    "ast_hash": "2614632636adf29df155aa1985a0c07f",
+    "mtime": 1796252450.3891556,
+    "seen": 1796388009.999498,
+    "ast_hash": "207eaee23b56bb5634678bc684871443",
     "semantic_hash": ""
   },
   "jobcentre-statement-checker.html": {
-    "mtime": 1794354772.1109629,
-    "seen": 1796220818.0472121,
-    "ast_hash": "2614632636adf29df155aa1985a0c07f",
+    "mtime": 1796252450.4089625,
+    "seen": 1796388009.999499,
+    "ast_hash": "207eaee23b56bb5634678bc684871443",
     "semantic_hash": ""
   },
   "planner.html": {
-    "mtime": 1794354772.161291,
-    "seen": 1796220818.0472121,
-    "ast_hash": "c92845e2fcf0a607e33eaa735d9efb25",
+    "mtime": 1796252450.4354355,
+    "seen": 1796388009.999501,
+    "ast_hash": "5fbd4a028c00bd4eb0e510188b4b374e",
     "semantic_hash": ""
   },
   "public-tool/bank-statement-checker.html": {
-    "mtime": 1794354772.1401665,
-    "seen": 1796220818.047213,
-    "ast_hash": "2614632636adf29df155aa1985a0c07f",
+    "mtime": 1796252450.4265325,
+    "seen": 1796388009.9995031,
+    "ast_hash": "207eaee23b56bb5634678bc684871443",
     "semantic_hash": ""
   },
   "public-tool/index.html": {
-    "mtime": 1794354772.125335,
-    "seen": 1796220818.047214,
-    "ast_hash": "2614632636adf29df155aa1985a0c07f",
+    "mtime": 1796252450.4173448,
+    "seen": 1796388009.999514,
+    "ast_hash": "207eaee23b56bb5634678bc684871443",
     "semantic_hash": ""
   },
   "public-tool/planner.html": {
-    "mtime": 1794354772.2080967,
-    "seen": 1796220818.047215,
-    "ast_hash": "c92845e2fcf0a607e33eaa735d9efb25",
+    "mtime": 1796252450.4552956,
+    "seen": 1796388009.999516,
+    "ast_hash": "5fbd4a028c00bd4eb0e510188b4b374e",
     "semantic_hash": ""
   },
   "public-tool/uc-case-planner.html": {
-    "mtime": 1794354772.2301116,
-    "seen": 1796220818.0472162,
-    "ast_hash": "c92845e2fcf0a607e33eaa735d9efb25",
+    "mtime": 1796252450.4667044,
+    "seen": 1796388009.999518,
+    "ast_hash": "5fbd4a028c00bd4eb0e510188b4b374e",
     "semantic_hash": ""
   },
   "resources/world-engine/fonts/OFL-NOTICE.txt": {
@@ -3036,9 +3036,9 @@
     "semantic_hash": ""
   },
   "uc-case-planner.html": {
-    "mtime": 1794354753.955562,
-    "seen": 1796220818.047227,
-    "ast_hash": "c92845e2fcf0a607e33eaa735d9efb25",
+    "mtime": 1796252450.4446971,
+    "seen": 1796388009.999796,
+    "ast_hash": "5fbd4a028c00bd4eb0e510188b4b374e",
     "semantic_hash": ""
   },
   "docs/audit/screenshots/01_explainer_studio_initial_load.png": {
@@ -3153,6 +3153,162 @@
     "mtime": 1793991482.9364572,
     "seen": 1796220818.047244,
     "ast_hash": "e7a6456775d373ace3389ea53601a3bd",
+    "semantic_hash": ""
+  },
+  ".githooks/pre-commit": {
+    "mtime": 1796245716.4397616,
+    "seen": 1796388009.988512,
+    "ast_hash": "84abd22266b886c8e8f43909b4d79181",
+    "semantic_hash": ""
+  },
+  "scripts/preflight.sh": {
+    "mtime": 1796251171.4309168,
+    "seen": 1796388009.9902442,
+    "ast_hash": "f2d0de467f0b39d314541f065c394552",
+    "semantic_hash": ""
+  },
+  "scripts/verify_security_invariants.php": {
+    "mtime": 1796251602.4976916,
+    "seen": 1796388009.9904158,
+    "ast_hash": "f799f88f2b64ca3392715af8ea71a375",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/AbstractOAuthProvider.php": {
+    "mtime": 1796387403.0987515,
+    "seen": 1796388009.990837,
+    "ast_hash": "306e8712bdbd40698d8c2d062d4f8f9b",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/DiscordOAuthProvider.php": {
+    "mtime": 1796396993.810847,
+    "seen": 1796397034.0049212,
+    "ast_hash": "e8f0ff66f32f7e481d3cc8cbd80e204e",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/FacebookOAuthProvider.php": {
+    "mtime": 1796387295.0616975,
+    "seen": 1796388009.99084,
+    "ast_hash": "e2e790c54f83b5060c40734bb2d0b6e6",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/GoogleOAuthProvider.php": {
+    "mtime": 1796388229.7478492,
+    "seen": 1796388350.719827,
+    "ast_hash": "92ba894a21bde8663ea0b90a36bb25af",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/LinkedInOAuthProvider.php": {
+    "mtime": 1796388229.3531127,
+    "seen": 1796388350.7198331,
+    "ast_hash": "aa9fe81d1b2281955518df090913ac1b",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/MicrosoftOAuthProvider.php": {
+    "mtime": 1796396993.3593297,
+    "seen": 1796397034.004989,
+    "ast_hash": "3091667c837344eed3e8062e907f4073",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/OAuthAccountRepository.php": {
+    "mtime": 1796397263.6619713,
+    "seen": 1796397340.161667,
+    "ast_hash": "d5efff47232b58fa333b4cfea6bdb81b",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/OAuthAccountResolution.php": {
+    "mtime": 1796387239.9718595,
+    "seen": 1796388009.990848,
+    "ast_hash": "d401353db3bc28f60bd7353e485647a3",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/OAuthException.php": {
+    "mtime": 1796387239.2732296,
+    "seen": 1796388009.990849,
+    "ast_hash": "8bf4ecb739d9b0f80bfba654fbc23537",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/OAuthProviderFactory.php": {
+    "mtime": 1796387339.1270485,
+    "seen": 1796388009.99085,
+    "ast_hash": "f5e22793ab8a7793027ecb0456e7ec4e",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/OAuthProviderInterface.php": {
+    "mtime": 1796387290.4275725,
+    "seen": 1796388009.9908512,
+    "ast_hash": "805f58d1ce4e94517d996e5a42e681e8",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/OAuthStateManager.php": {
+    "mtime": 1796395827.506307,
+    "seen": 1796395865.134083,
+    "ast_hash": "118055c77adf069b6b29df02cda8be2a",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/OAuthTokenSet.php": {
+    "mtime": 1796387239.7399194,
+    "seen": 1796388009.990853,
+    "ast_hash": "8bb422c4ca40754bb901ccff1bba7dff",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/OAuthUiHelper.php": {
+    "mtime": 1796387339.5308554,
+    "seen": 1796388009.9908538,
+    "ast_hash": "d8151e99d2d48c9eae4ba8e56084a66b",
+    "semantic_hash": ""
+  },
+  "src/Auth/OAuth/OAuthUserProfile.php": {
+    "mtime": 1796387239.5249586,
+    "seen": 1796388009.990856,
+    "ast_hash": "e5cf4d30384fd850435e7f08a4131b3d",
+    "semantic_hash": ""
+  },
+  "tests/Auth/OAuth/OAuthAccountRepositoryTest.php": {
+    "mtime": 1796397264.7245471,
+    "seen": 1796397340.165623,
+    "ast_hash": "6611dd9286047c6fe5356c025b350971",
+    "semantic_hash": ""
+  },
+  "tests/Auth/OAuth/OAuthProvidersTest.php": {
+    "mtime": 1796397008.8320756,
+    "seen": 1796397034.010133,
+    "ast_hash": "561f92e9e9e8de89d85a8dba9eb06e22",
+    "semantic_hash": ""
+  },
+  "tests/Auth/OAuth/OAuthStateManagerTest.php": {
+    "mtime": 1796395827.9695835,
+    "seen": 1796395865.1401658,
+    "ast_hash": "501207b3d63cbc577f53209d5a2cf4ad",
+    "semantic_hash": ""
+  },
+  "tests/BaseAdminAuthFlowTest.php": {
+    "mtime": 1796252015.3809495,
+    "seen": 1796388009.995462,
+    "ast_hash": "ebfb00d3616ce742969978e7bf912a4d",
+    "semantic_hash": ""
+  },
+  "resources/seasonal-theme/seasonal-theme.js": {
+    "mtime": 1796403845.0172203,
+    "seen": 1796404122.1454642,
+    "ast_hash": "fb23a653a581ed501d4dae5a5c35603d",
+    "semantic_hash": ""
+  },
+  "src/Theme/SeasonalThemeRenderer.php": {
+    "mtime": 1796404420.9493527,
+    "seen": 1796404457.482752,
+    "ast_hash": "3c7efce7eff436d7bbefd7fedcf79aab",
+    "semantic_hash": ""
+  },
+  "src/Theme/SeasonalThemeService.php": {
+    "mtime": 1796403775.3198516,
+    "seen": 1796404122.15071,
+    "ast_hash": "d182d8a2624027fe7f44f6dce5f873e7",
+    "semantic_hash": ""
+  },
+  "tests/Unit/Theme/SeasonalThemeServiceTest.php": {
+    "mtime": 1796404422.0396876,
+    "seen": 1796404457.4864068,
+    "ast_hash": "2d0200cb7b4d9daa31e8457fdc9f340f",
     "semantic_hash": ""
   },
   "tools/modernman-portfolio-plugin/mcp-server/package-lock.json": {
