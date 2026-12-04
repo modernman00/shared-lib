@@ -147,6 +147,13 @@ abstract class AbstractOAuthProvider implements OAuthProviderInterface
         }
 
         if ($status >= 400 || !empty($data['error']) || empty($data['access_token'])) {
+            error_log(sprintf(
+                '[OAuth %s token error] HTTP %d: %s (%s)',
+                $this->getName(),
+                $status,
+                (string) ($data['error'] ?? 'unknown'),
+                (string) ($data['error_description'] ?? '')
+            ));
             throw new OAuthException(
                 OAuthException::TOKEN_EXCHANGE_FAILED,
                 ucfirst($this->getName()) . ' token exchange failed.',

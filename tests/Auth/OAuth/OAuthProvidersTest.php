@@ -121,14 +121,16 @@ final class OAuthProvidersTest extends TestCase
             httpClient: $client
         );
 
-        $authUrl = $linkedin->getAuthorizationUrl('li_state', nonce: 'li_nonce');
+        $authUrl = $linkedin->getAuthorizationUrl('li_state', codeChallenge: 'ignored_chal', nonce: 'li_nonce');
         $this->assertStringStartsWith('https://www.linkedin.com/oauth/v2/authorization?', $authUrl);
         $this->assertStringContainsString('scope=openid+profile+email', $authUrl);
+        $this->assertStringNotContainsString('code_challenge', $authUrl);
         $this->assertStringNotContainsString('r_liteprofile', $authUrl);
         $this->assertStringNotContainsString('r_emailaddress', $authUrl);
 
-        $tokens = $linkedin->exchangeCode('li_code_1');
+        $tokens = $linkedin->exchangeCode('li_code_1', 'ignored_verifier');
         $this->assertSame('https://www.linkedin.com/oauth/v2/accessToken', (string) $history[0]['request']->getUri());
+        $this->assertStringNotContainsString('code_verifier', (string) $history[0]['request']->getBody());
 
         $profile = $linkedin->fetchUserProfile($tokens);
         $this->assertSame('https://api.linkedin.com/v2/userinfo', (string) $history[1]['request']->getUri());

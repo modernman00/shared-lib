@@ -50,10 +50,6 @@ final class LinkedInOAuthProvider extends AbstractOAuthProvider
         if ($nonce !== null && $nonce !== '') {
             $params['nonce'] = $nonce;
         }
-        if ($codeChallenge !== null && $codeChallenge !== '') {
-            $params['code_challenge'] = $codeChallenge;
-            $params['code_challenge_method'] = 'S256';
-        }
 
         return self::AUTH_URL . '?' . http_build_query(array_merge($params, $extraParams));
     }
@@ -69,9 +65,6 @@ final class LinkedInOAuthProvider extends AbstractOAuthProvider
             'client_secret' => $this->clientSecret,
             'redirect_uri'  => $this->redirectUri,
         ];
-        if ($codeVerifier !== null && $codeVerifier !== '') {
-            $params['code_verifier'] = $codeVerifier;
-        }
 
         return $this->hydrateTokenSet($this->postTokenRequest(self::TOKEN_URL, $params));
     }
