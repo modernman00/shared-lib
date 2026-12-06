@@ -1,17 +1,17 @@
-# Graph Report - shared-lib  (2026-12-04)
+# Graph Report - shared-lib  (2026-12-06)
 
 ## Corpus Check
-- 521 files · ~557,603 words
+- 523 files · ~559,588 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 29 file(s) not represented in the graph (top: .woff2 16, (none) 7, .neon 2)
 
 ## Summary
-- 4917 nodes · 9758 edges · 323 communities (149 shown, 174 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 815 edges (avg confidence: 0.88)
+- 4945 nodes · 9828 edges · 329 communities (149 shown, 180 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 833 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2e1991ec`
+- Built from commit: `e617e757`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,11 +21,11 @@
 - UniversalStatementParser
 - .connect2
 - ResilientWebSearchService
-- .showError
+- .registerDevice
 - NotFoundException
 - FileUploader
 - EcosystemPromoService
-- HuggingFaceInferenceGateway
+- AiServicesTest
 - InvalidArgumentException
 - verify_explainer_studio_live_browser.js
 - HttpException
@@ -51,16 +51,16 @@
 - LoginUtilityTest
 - Textlocal
 - .sendPush
-- .verifyCaptcha
+- TestableAdminAuthController
 - DocumentVisionEngine
 - .formAndMatchQuery
 - .fromArray
-- MenuVisionExtractorTest
+- SocialCardGenerator
 - ExplainerCore
 - Unit Test Implementation Summary - shared-lib
 - SovereignVideoRenderer
 - PushNotificationServiceChallengerTest.php
-- AdminService
+- SchemaMigrationRunner
 - WorldStudio
 - UniversalPosterSynthesisService
 - Player
@@ -73,7 +73,7 @@
 - BRIEFING — 2026-09-24T07:16:00Z
 - ShotRenderer
 - SovereignMediaEngine
-- MenuVisionExtractor
+- MenuVisionExtractorTest
 - CanvasPhysicsEngine
 - ResilientAiChat
 - ProductionBundlesTest
@@ -87,20 +87,20 @@
 - .getLogger
 - Detailed Specification Findings & Architecture
 - ExplainerSfx
-- LoggedOut
+- Shared Library
 - SovereignPdfEngine
 - initSeasonalTheme
 - CI/CD Pipeline Implementation Summary
 - I18n
 - SubmitPostDataTest.php
-- MenuVisionExtractorTest.php
+- .verifyCaptcha
 - .make
 - HyperReality3DEngine
 - TrueLayerClient
 - JwtHandler
 - Throwable
 - Src\SmsResult
-- Milestone M1 Review & Adversarial Critique Report
+- .sendEmailGeneral
 - PHPUnit\Framework\TestCase
 - package.json
 - ErrorHandlerTest
@@ -109,24 +109,25 @@
 - SecureSessionTest
 - Update
 - Limiter
-- PHPUnit\Framework\TestCase
+- MonteCarloDecisionEngine
 - SovereignSmsEngine
-- 2. Architectural Implementations
+- Executive Engineering & Architecture Report: Universal Poster & Creative Synthesis Engine
 - updates
 - CorsHandlerTest
-- Adversarial Verification & Stress Test Handoff Report: NotificationOrchestrator
+- LoggedOut
 - NotificationEnhancementsTest
 - AlgorithmicUnderwriter
 - VisualSupremacyService
 - Forensic Integrity Audit & Handoff Report
-- Milestone M2 Quality & Adversarial Review Report: Notification Orchestration Engine
+- Milestone M1 Review & Adversarial Critique Report
+- PHPUnit\Framework\TestCase
 - ExplainerStyleAtlas
 - AiEntertainmentService
 - .enforce
 - server.mjs
 - ApiResponse
 - SovereignBroadcasterClient
-- PasswordResetFunctionalityTest
+- .clearMockConnection
 - ComplyCubeKycProvider
 - MockKycProvider
 - OAuthAccountRepository
@@ -134,11 +135,11 @@
 - 2. Master Team Roles & Responsibilities
 - ⚡ Master Engineering, Board & Security Governance Charter (v3.0 Executive Edition)
 - Challenger 1 Adversarial Verification Handoff Report
-- Throwable
+- SovereignDiagnostic.php
 - RFC 0002: Universal Open Banking (AIS) & Third-Party KYC Identity Referencing Engine
 - RFC-0001: Universal CSRF Shield & Automated Engineering Must-Haves Guard
 - DecisionEngineService
-- Master Engineering, Architecture & Security Governance (v5.1)
+- Select
 - AbstractOAuthProvider
 - OAuthProvidersTest.php
 - GrowthAndConciergeAdminService
@@ -157,7 +158,7 @@
 - BRIEFING — 2026-09-24T06:59:30Z
 - FileUploader.php
 - BRIEFING — 2026-09-24T07:08:00Z
-- AgenticBehaviourGuard
+- UniversalPosterStudioController
 - 2. Mandatory 4-Quadrant Architecture & Living Playbook
 - steps
 - PartyPulseAcousticGrid
@@ -166,9 +167,9 @@
 - .log
 - 🔬 The Advanced Technology Group (ATG) — Sovereign R&D, ML/AI, Data Science & Game Labs ⚡ (CEO Mandated: 2026-11-02)
 - BRIEFING — 2026-09-24T08:18:00+01:00
-- AiImageGenerationService
+- BRIEFING — 2026-09-24T06:50:00Z
 - Orchestrator Final Handoff Report: World-Class PWA Notification System
-- .scrubText
+- .showError
 - BRIEFING — 2026-09-24T07:12:30Z
 - Milestone M1 Handoff Report: Push Notification Service & Gateway Hardening
 - 4-Lens Strategic Review
@@ -178,30 +179,30 @@
 - chrome_site_probe.mjs
 - dom_audit.js
 - NotificationOrchestrator
-- PasswordRecoveryServiceTest
+- OAuthUserProfile
 - AISIncomeVerifier
 - UniversalPosterStudioController.php
-- AdminGuardMiddleware
-- BRIEFING — 2026-09-24T06:47:30Z
+- Handoff Report — Sentinel
+- Delete
 - Victory Audit Handoff Report
 - Milestone M2 Handoff Report: Orchestration, Cross-Device Sync & Delivery Audit Trail
 - Blade
 - RFC-XXXX: [Feature / Architecture Title]
-- PageTranslatorTest
+- .scrubText
 - LivingHeirloomAnimator
 - normalizeViewData
 - pwa-notifications.js
 - WebRtcPhotoboothMesh
 - dom_audit_test.mjs
-- AiVisionService
-- SmartShiftAllocatorTest
 - CorsHandlerTest
-- LoginAdminFunctionalityTest
+- SmartShiftAllocatorTest
+- SubmitPostData.php
+- .login
 - PdoStorage
-- UnauthorisedException
+- .show2faSetup
 - Test Coverage
 - OAuthProviderInterface
-- .limit
+- pwa-notifications.js
 - Original User Request
 - BRIEFING — 2026-09-24T06:40:05Z
 - BRIEFING — 2026-09-24T06:51:30Z
@@ -210,23 +211,23 @@
 - History
 - BRIEFING — 2026-09-24T07:13:00Z
 - 1. Problem Statement & User Value (The "Why")
-- BaseAdminAuthTrustedDeviceTest
+- AdminService
 - RentReliabilityPredictor
 - 🎮 Interactive Gaming, Canvas & Viral Loops Governance
 - preflight.sh
-- Project: World-Class PWA Notification System (Shared-Lib)
+- NotificationOrchestrator
 - .send
 - 2. Technical Pillars
 - InteractiveAmortisationSlider
 - csrf.php
-- Technical Approval Team (TAT) Board Review & Governance Dossier
+- Project: World-Class PWA Notification System (Shared-Lib)
 - .buildStoryboard
 - 1. Core Operating Principles: The Zero-Compromise Standard
 - 🏢 Claude Code & Engineering Operations Guide (`CLAUDE.md`)
-- FormBuilderBulma
+- Adversarial Verification & Stress Test Handoff Report: NotificationOrchestrator
 - on
-- 5-Component Handoff Report
-- ToSendText.php
+- AgenticBehaviourGuard
+- LinkedInOAuthProvider
 - RFC-012: Sovereign Kinship & Event Video Studio (18-Capability Procedural & WASM Architecture)
 - OAuthAccountResolution
 - SovereignVideoJobHandler.php
@@ -234,25 +235,24 @@
 - jobs
 - test
 - CSP
-- Textlocal.php
+- .enforce
 - AdminPathGate
 - PregMatch
 - SecurityHandler
-- VisionTransport
+- LoginFunctionalityTest.php
 - Sovereign Deployment & Cross-App Sync Runbook
 - Progress Tracking — Orchestrator 1
 - E2E Test Suite Ready: PWA Notification System
 - .synthesise
 - BuildFormBulma
 - 💳 FinTech & Credit Underwriting Governance
-- KycProviderInterface
 - auto-merge
 - deploy
 - autonomous_gate.sh
 - verify_engineering_must_haves.php
-- .handleTransaction
-- ErrorCollector
-- DiscordOAuthProvider
+- OpenGraphHelper
+- json_encode
+- BaseAdminAuthTrustedDeviceTest
 - Shared-Library Media & Graphics Audit
 - UI Polish & 6-State Browser QA
 - Progress - Forensic Auditor
@@ -267,7 +267,7 @@
 - Progress Tracking - Reviewer 2
 - Progress — spec_miner_pwa_webpush
 - Progress: Test Suite Development for PWA Notification System
-- .login
+- RFC-0012: Universal Post-Login & App-Open Biometric Passkey Activation UI
 - install.sh
 - auditor_1/DISPATCH.md
 - auditor_1/README.md
@@ -298,25 +298,30 @@
 - run_tests.sh
 - sync_all_apps_no_symlinks.sh
 - rules/AGENTS.md
-- BuildFormBStrap
-- Delete
+- AiImageGenerationService
+- SmsResult
+- .handleTransaction
+- AdminGuardMiddleware
+- 🔧 Issues Identified & Status
+- FormBuilderBulma
+- GrowthAndConciergeEnginesTest.php
 - numbers.php
+- Textlocal.php
 - AdminAccess.php
 - bindCapsule
 - verify_web_search_e2e_and_poc.php
-- LocaleController
 
 ## God Nodes (most connected - your core abstractions)
-1. `json_encode()` - 118 edges
-2. `ValidationException` - 94 edges
-3. `InvalidArgumentException` - 90 edges
+1. `json_encode()` - 119 edges
+2. `ValidationException` - 93 edges
+3. `InvalidArgumentException` - 89 edges
 4. `AtgUniversalPosterEngine` - 75 edges
 5. `SovereignVideoJobHandler` - 58 edges
 6. `Db` - 48 edges
 7. `BaseAdminAuthController` - 44 edges
 8. `ResilientWebSearchService` - 42 edges
 9. `Textlocal` - 41 edges
-10. `NotFoundException` - 41 edges
+10. `Utility` - 40 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `2. The 4-State Engineering Verification` --references--> `ExplainerCanvasRenderer`  [INFERRED]
@@ -333,43 +338,35 @@
 ## Import Cycles
 - None detected.
 
-## Communities (323 total, 174 thin omitted)
+## Communities (329 total, 180 thin omitted)
 
 ### Community 0 - "SovereignVideoJobHandler"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (4): 2. Part A — Intelligent Automation & Enhancement Modules (1–12), 3. Part B — Multi-Track Compositing & Motion Graphics Capabilities (13–18), SovereignVideoJobHandler, SovereignVideoJobHandlerTest
 
 ### Community 2 - "UniversalStatementParser"
 Cohesion: 0.05
 Nodes (9): BankProfileMatcher, FinancialRuleMemoryEngine, MerchantCleanser, MerchantTaxonomyDatabase, NatWestPdfParser, NeuroCategoriser, UniversalStatementParser, FintechEngineTest (+1 more)
 
-### Community 3 - ".connect2"
-Cohesion: 0.07
-Nodes (5): BaseAdminAuthController, TotpService, BaseAdminAuthFlowTest, TestableAdminAuthController, TestAdminAuthController
-
-### Community 5 - ".showError"
-Cohesion: 0.12
-Nodes (9): 1. Context & Problem Statement, 2.1 Server-Side State Resolution (`Src\functionality\WebAuthnFunctionality`), 2.2 Client-Side Native Activation Engine (`PasskeyPromptManager` in `@modernman00/shared-js-lib`), 2. Architecture & Data Flow, 3. Security & Failure Modes, RFC-0012: Universal Post-Login & App-Open Biometric Passkey Activation UI, PasswordRecoveryService, WebAuthnFunctionality (+1 more)
+### Community 5 - ".registerDevice"
+Cohesion: 0.23
+Nodes (3): 2.1 Server-Side State Resolution (`Src\functionality\WebAuthnFunctionality`), WebAuthnFunctionality, WebAuthnPasskeyPromptTest
 
 ### Community 6 - "NotFoundException"
-Cohesion: 0.06
-Nodes (11): getUserIpAddr(), loggedDetection(), UnsubscribeHandler, EmailData, NotFoundException, SendEmailFunctionality, SendEmail, ServeImg (+3 more)
-
-### Community 7 - "FileUploader"
 Cohesion: 0.08
-Nodes (19): AI Services Example (£0 Serverless Tier), Basic Example, Changelog, CI/CD Pipeline, Code Quality Standards, Contributing, Development, Features (+11 more)
+Nodes (7): getUserIpAddr(), loggedDetection(), EmailData, NotFoundException, SendEmail, ServeImg, SendEmailBccDefenseTest
 
 ### Community 8 - "EcosystemPromoService"
 Cohesion: 0.09
 Nodes (7): EcosystemAdManager, editAd(), resetFormForNew(), toggleAllApps(), updateLivePreview(), EcosystemPromoService, EcosystemAdManagerTest
 
-### Community 9 - "HuggingFaceInferenceGateway"
-Cohesion: 0.10
-Nodes (6): Available Classes, ContentModerationService, EmbeddingService, VoiceTranscriptionService, AiServicesTest, chatCompletion()
+### Community 9 - "AiServicesTest"
+Cohesion: 0.12
+Nodes (4): ContentModerationService, VoiceTranscriptionService, AiServicesTest, chatCompletion()
 
 ### Community 10 - "InvalidArgumentException"
 Cohesion: 0.08
-Nodes (4): InvalidArgumentException, LoginFunctionality, Validator, R2StorageService
+Nodes (4): BuildFormBStrap, InvalidArgumentException, Validator, R2StorageService
 
 ### Community 11 - "verify_explainer_studio_live_browser.js"
 Cohesion: 0.06
@@ -377,27 +374,27 @@ Nodes (25): decode(), ENT, files, found, list, norm(), viewsDirs, walk() (+17 mo
 
 ### Community 12 - "HttpException"
 Cohesion: 0.07
-Nodes (9): preventAbuseTogglin(), BadRequestException, CaptchaVerificationException, DatabaseException, ForbiddenException, HttpException, MethodNotAllowedException, TooManyLoginAttemptsException (+1 more)
+Nodes (10): preventAbuseTogglin(), CaptchaVerificationException, DatabaseException, ForbiddenException, HttpException, MethodNotAllowedException, RecaptchaException, TooManyLoginAttemptsException (+2 more)
 
 ### Community 13 - "ExplainerStoryboard"
-Cohesion: 0.10
-Nodes (4): AudioSynthesiserBridge, ExplainerStoryboard, KineticMotionCompiler, ExplainerStyleAtlasTest
+Cohesion: 0.13
+Nodes (3): AudioSynthesiserBridge, ExplainerStoryboard, ExplainerStyleAtlasTest
 
 ### Community 14 - "Sanitise"
-Cohesion: 0.10
+Cohesion: 0.09
 Nodes (5): Sanitise, Validate, Validation Classes, SanitiseTest, ValidateTest
 
 ### Community 15 - ".setMockConnection"
-Cohesion: 0.13
-Nodes (13): 2. Logic Chain, Vector D: Dual-Schema Compatibility (`attempted_at` vs `created_at`), 2. Logic Chain, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method (+5 more)
+Cohesion: 0.16
+Nodes (5): 2. Logic Chain, Vector D: Dual-Schema Compatibility (`attempted_at` vs `created_at`), Key Decisions Made, NotificationOrchestratorStressTest, prepare()
 
 ### Community 16 - "require"
 Cohesion: 0.05
 Nodes (41): authors, autoload, files, psr-4, bin, config, platform, description (+33 more)
 
 ### Community 17 - "Unit Tests for src/functionality/ - Complete Implementation"
-Cohesion: 0.05
-Nodes (41): 1. ForgotFunctionality (PasswordRecoveryService), 1. Namespace/Class Loading Issues, 2. Environment Dependencies, 2. LoginFunctionality, 3. LogoutFunctionality (LogoutController), 3. View Rendering Dependencies, 4. PasswordResetFunctionality, 5. SignIn (+33 more)
+Cohesion: 0.06
+Nodes (35): 1. ForgotFunctionality (PasswordRecoveryService), 2. LoginFunctionality, 3. LogoutFunctionality (LogoutController), 4. PasswordResetFunctionality, 5. SignIn, 6. RoleMiddleware, 🔑 Authentication Features, ✅ Core Dependencies (+27 more)
 
 ### Community 20 - "VectorEngine"
 Cohesion: 0.15
@@ -408,16 +405,12 @@ Cohesion: 0.08
 Nodes (20): asset(), baseUrl(), checkInputImage(), hashPasswordsInArray(), isLocalEnv(), isTestEnv(), msgException(), msgSuccess() (+12 more)
 
 ### Community 22 - "PDOException"
-Cohesion: 0.08
-Nodes (6): FileUploadProcess, {closure#1}(), {closure#2}(), SubmitForm, TelemetryIngestService, TelemetryMetricsService
+Cohesion: 0.10
+Nodes (3): {closure#1}(), TelemetryIngestService, TelemetryMetricsService
 
 ### Community 23 - "ValidationException"
-Cohesion: 0.10
-Nodes (3): SceneGreyboxSpec, ValidationException, CinematicWorkflowTest
-
-### Community 24 - "Utility"
-Cohesion: 0.07
-Nodes (3): ErrorReporting, Utility, UtilityTest
+Cohesion: 0.09
+Nodes (5): AssetTagParser, SceneGreyboxSpec, ShotChainer, ValidationException, CinematicWorkflowTest
 
 ### Community 25 - "RoleMiddlewareTest"
 Cohesion: 0.09
@@ -443,17 +436,13 @@ Nodes (4): FrameQualityInspector, ReferenceBrief, ShotGraph, StoryboardContactSh
 Cohesion: 0.06
 Nodes (6): 2026-09-24T06:52:39Z, Completed Steps, Progress — Worker M1, 2026-09-24T07:00:41Z, PushNotificationServiceChallengerTest, PushNotificationServiceTest
 
-### Community 35 - ".verifyCaptcha"
-Cohesion: 0.09
-Nodes (8): sendPostRequest(), RecaptchaBrokenException, RecaptchaCheatingException, RecaptchaException, RecaptchaFailedException, Recaptcha, Security Classes, RecaptchaTest
-
 ### Community 36 - "DocumentVisionEngine"
 Cohesion: 0.11
 Nodes (9): 1. Why, 3. Blast radius, 4. Failure modes (chaos), 5. Security, 6. Dual sign-off (Mandate 10.8), 7. Definition of Done, RFC-0003: MenuVisionExtractor (read a menu photo or PDF into dishes), DocumentVisionEngine (+1 more)
 
 ### Community 37 - ".formAndMatchQuery"
-Cohesion: 0.07
-Nodes (7): checkEmailExist(), checkInput(), setId(), setId2(), Select, SelectFn, SelectFn2Test
+Cohesion: 0.13
+Nodes (6): checkEmailExist(), checkInput(), setId(), setId2(), LoginUtility, SelectFn
 
 ### Community 38 - ".fromArray"
 Cohesion: 0.14
@@ -464,28 +453,24 @@ Cohesion: 0.09
 Nodes (20): 1.1 The Strict Three-Part Narrative Arc, 1.2 The Four Supported Visual Formats, 1. Industry Standard Explainer Architecture, 2.1 Multi-Persona Voice Changer, 2.2 Fine-Tuning Controls, 2.3 Web Audio API Harmonic Chimes, 2. Sovereign Audio & Voice Synthesis Engine, 3. Portfolio-Wide Deployment Matrix (+12 more)
 
 ### Community 41 - "Unit Test Implementation Summary - shared-lib"
-Cohesion: 0.07
-Nodes (29): 1. Missing Dependencies, 1. Testing Infrastructure, 2. Environment Dependencies, 2. Test Coverage (12 Test Classes Created), 3. Class Loading Issues, ✅ Best Practices Implementation, ✅ Comprehensive Coverage, Configuration Files (3) (+21 more)
+Cohesion: 0.06
+Nodes (30): sendPostRequest(), 1. Missing Dependencies, 1. Testing Infrastructure, 2. Environment Dependencies, 2. Test Coverage (12 Test Classes Created), 3. Class Loading Issues, ✅ Best Practices Implementation, ✅ Comprehensive Coverage (+22 more)
 
 ### Community 42 - "SovereignVideoRenderer"
-Cohesion: 0.11
-Nodes (11): 1. PHPUnit Explainer Test Suite Output, 1. Threat Vectors Evaluated & Neutralisation Proof, 2. ATG 5-Gate PoC Verification Output, 3. Live Browser CDP Visual & Audio Verification Output, 4 Gatewatcher Structural Safety Gates (David), 4. Visual Evidence Artifacts (Screenshots), 🛡️ ATG Explainer Engine — 4-Lens Red-Team Audit & Deloitte Executive Sign-Off, Empirical Proof Capsule (+3 more)
+Cohesion: 0.13
+Nodes (6): 1. Threat Vectors Evaluated & Neutralisation Proof, Executive Summary, ExplainerSecurityValidator, KineticMotionCompiler, SovereignVideoRenderer, KineticMotionCompilerTest
 
 ### Community 45 - "WorldStudio"
-Cohesion: 0.07
-Nodes (5): SocialCardGenerator, StudioBlueprints, WorldStudio, SocialCardGeneratorTest, WorldEngineStudioTest
+Cohesion: 0.13
+Nodes (3): StudioBlueprints, WorldStudio, WorldEngineStudioTest
 
 ### Community 48 - ".recordPulse"
-Cohesion: 0.14
+Cohesion: 0.11
 Nodes (8): AdminPresenceService, AdminPresenceServiceTest, {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}()
 
-### Community 50 - "Db"
-Cohesion: 0.07
-Nodes (7): 6. Review Findings & Structured Battle Matrix, 🏛️ Chamber Summary Matrix, Findings, [Major] Finding 2: Pre-Existing Test Namespace Shadowing in `LoginFunctionalityTest.php`, [Minor] Finding 1: Type Coercion on `$userId` Empty Check, Db, DbTest
-
 ### Community 51 - "PasswordResetFunctionality.php"
-Cohesion: 0.18
-Nodes (3): AuthGateMiddleware, PasswordResetFunctionality, PwdRecoveryCodeFunctionality
+Cohesion: 0.10
+Nodes (3): JWTTokenValidator, CheckToken, UnauthorisedException
 
 ### Community 52 - "EngineeringMustHavesTest"
 Cohesion: 0.15
@@ -496,40 +481,44 @@ Cohesion: 0.18
 Nodes (10): Artifact Index, Attack Surface, BRIEFING — 2026-09-24T07:16:00Z, Current Parent, 🔒 Key Constraints, Key Decisions Made, Loaded Skills, Mission (+2 more)
 
 ### Community 55 - "ShotRenderer"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (3): AudioFirstPlanner, ShotRenderer, CinematicRendererTest
+
+### Community 57 - "MenuVisionExtractorTest"
+Cohesion: 0.06
+Nodes (13): 2. Design, CurlVisionTransport, MenuVisionExtractor, VisionException, VisionInvalidInputException, VisionNotConfiguredException, VisionParseException, VisionRequestFailedException (+5 more)
 
 ### Community 58 - "CanvasPhysicsEngine"
 Cohesion: 0.15
 Nodes (4): CanvasPhysicsEngine, DilemmaSlingshotArena, KinshipQuestPinball, PartyPulseAuxRoulette
 
 ### Community 59 - "ResilientAiChat"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (3): AiHealthCheckService, ResilientAiChat, ResilientAiChatTest
 
-### Community 61 - "SeoEngine"
-Cohesion: 0.09
-Nodes (4): OpenGraphHelper, SeoEngine, OpenGraphHelperTest, SeoEngineTest
-
 ### Community 64 - ".dispatch"
-Cohesion: 0.11
-Nodes (11): Vector C: Malformed/Null Inputs, SQL Injection, XSS & Priority Fuzzing, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method, Handoff Report: Comprehensive PHPUnit Test Suites for PWA Notification System, 1.1 Pre-Modification Baseline & Code Inspection, __construct() (+3 more)
+Cohesion: 0.27
+Nodes (3): 1.1 Pre-Modification Baseline & Code Inspection, NotificationOrchestratorTest, prepare()
 
 ### Community 65 - "verify_cinematic_engine_certification.php"
 Cohesion: 0.10
 Nodes (3): {closure#4}(), DirectorApi, CinematicDirectorApiTest
 
-### Community 68 - ".getLogger"
-Cohesion: 0.12
-Nodes (3): logger(), LoggerFactory, NotificationLogger
+### Community 66 - ".isAllowedEndpoint"
+Cohesion: 0.09
+Nodes (8): AI Services Example (£0 Serverless Tier), Available Classes, Basic Example, Usage, AiVisionService, EmbeddingService, HuggingFaceInferenceGateway, HuggingFaceInferenceGatewayTest
 
 ### Community 69 - "Detailed Specification Findings & Architecture"
 Cohesion: 0.10
 Nodes (19): 1. W3C Push & Notifications API Requirements, 2. Web Badging API Integration, 3. Apple iOS Safari WebKit PWA Push Specifications, 4. Silent Background Sync vs Visible Notifications, 5. Multi-Channel Cascade Pattern, 6. Synthesized JSON Schema & Payload Contracts, Browser Policies, Defensively Normalized Options in PHP (+11 more)
 
-### Community 71 - "LoggedOut"
-Cohesion: 0.15
-Nodes (4): LogoutFunctionality, LoggedOut, RedirectInterface, LogoutFunctionalityTest
+### Community 70 - "ExplainerSfx"
+Cohesion: 0.13
+Nodes (9): 1. PHPUnit Explainer Test Suite Output, 2. ATG 5-Gate PoC Verification Output, 3. Live Browser CDP Visual & Audio Verification Output, 4 Gatewatcher Structural Safety Gates (David), 4. Visual Evidence Artifacts (Screenshots), 🛡️ ATG Explainer Engine — 4-Lens Red-Team Audit & Deloitte Executive Sign-Off, Empirical Proof Capsule, 🏛️ Olutobi (Deloitte Audit) Executive Sign-Off (+1 more)
+
+### Community 71 - "Shared Library"
+Cohesion: 0.13
+Nodes (14): Changelog, CI/CD Pipeline, Code Quality Standards, Contributing, Development, Features, Installation, License (+6 more)
 
 ### Community 73 - "initSeasonalTheme"
 Cohesion: 0.17
@@ -539,77 +528,81 @@ Nodes (27): buildParticles(), clamp(), detectDarkSurface(), drawCircle(), drawCr
 Cohesion: 0.11
 Nodes (18): Automation, Available Commands, 🎯 Benefits, 🚀 CI/CD Features, CI/CD Pipeline Implementation Summary, Continuous Deployment, Continuous Integration, 🛠️ Development Workflow (+10 more)
 
+### Community 75 - "I18n"
+Cohesion: 0.05
+Nodes (7): I18n, LocaleController, PageTranslator, PageTranslatorTest, I18nTest, PasswordRecoveryServiceTest, PasswordResetFunctionalityTest
+
 ### Community 76 - "SubmitPostDataTest.php"
 Cohesion: 0.14
 Nodes (7): SubmitPostData, {closure#10}(), {closure#11}(), {closure#12}(), {closure#13}(), {closure#14}(), {closure#9}()
 
-### Community 77 - "MenuVisionExtractorTest.php"
-Cohesion: 0.15
-Nodes (6): VisionException, VisionInvalidInputException, VisionNotConfiguredException, VisionRequestFailedException, VisionTimeoutException, {closure#1}()
+### Community 77 - ".verifyCaptcha"
+Cohesion: 0.11
+Nodes (6): RecaptchaBrokenException, RecaptchaCheatingException, RecaptchaFailedException, Recaptcha, Security Classes, RecaptchaTest
 
 ### Community 78 - ".make"
 Cohesion: 0.11
 Nodes (4): FacebookOAuthProvider, GoogleOAuthProvider, OAuthProviderFactory, OAuthUiHelper
 
 ### Community 80 - "TrueLayerClient"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (3): OpenBankingException, TokenExpiredException, TrueLayerClient
 
 ### Community 83 - "Src\SmsResult"
 Cohesion: 0.16
 Nodes (3): SmsService, TwilioProvider, VonageProvider
 
-### Community 84 - "Milestone M1 Review & Adversarial Critique Report"
-Cohesion: 0.17
-Nodes (11): 1.1 Direct Code Inspection of `src/PushNotificationService.php`, 1.2 Automated Tool Execution Results, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method, Direct Verification Commands (+3 more)
+### Community 84 - ".sendEmailGeneral"
+Cohesion: 0.14
+Nodes (3): UnsubscribeHandler, SendEmailFunctionality, ToSendEmail
 
 ### Community 86 - "package.json"
 Cohesion: 0.15
 Nodes (16): esbuild, @modelcontextprotocol/ext-apps, @modelcontextprotocol/sdk, zod, dependencies, @modelcontextprotocol/sdk@^1.12.0, zod@^3.24.0, devDependencies (+8 more)
 
 ### Community 91 - "Update"
-Cohesion: 0.10
-Nodes (5): GetRequestData, UpdateExistingData, Update, UpdateFn, CounterAgenticSecurityArchitectureTest
+Cohesion: 0.11
+Nodes (4): Token, Update, UpdateFn, CounterAgenticSecurityArchitectureTest
 
-### Community 93 - "PHPUnit\Framework\TestCase"
-Cohesion: 0.20
-Nodes (3): MonteCarloDecisionEngine, MonteCarloDecisionEngineTest, KineticMotionCompilerTest
+### Community 92 - "Limiter"
+Cohesion: 0.17
+Nodes (4): consume(), isAccepted(), Limiter, LimiterKeysTest
 
 ### Community 94 - "SovereignSmsEngine"
-Cohesion: 0.22
-Nodes (3): SmsProviderInterface, SmsResult, SovereignSmsEngine
+Cohesion: 0.16
+Nodes (3): SovereignSmsEngine, TwilioSms, ToSendText
 
-### Community 95 - "2. Architectural Implementations"
-Cohesion: 0.33
-Nodes (6): 2.1 Single-Tenant Isolation & Admin Route Placement, 2.2 Consumer Retail Lending Engine (`LoanEasyFinance`), 2.3 Experian-Style Gamified Score & Health Archetypes, 2. Architectural Implementations, A. TenantScore: `tenant_credit_boost_mockup`, B. iAccount: `tax_health_score_app`
+### Community 95 - "Executive Engineering & Architecture Report: Universal Poster & Creative Synthesis Engine"
+Cohesion: 0.12
+Nodes (15): 1. Executive Summary & Background, 2.1 Single-Tenant Isolation & Admin Route Placement, 2.2 Consumer Retail Lending Engine (`LoanEasyFinance`), 2.3 Experian-Style Gamified Score & Health Archetypes, 2. Architectural Implementations, 3. Files Modified & Added, 4.1 PHP Static Syntax Verification (`php -l`), 4.2 PHPUnit Automated Test Suite (+7 more)
 
 ### Community 96 - "updates"
 Cohesion: 0.12
 Nodes (15): prefix, prefix-development, day, interval, time, updates, assignees, commit-message (+7 more)
 
-### Community 98 - "Adversarial Verification & Stress Test Handoff Report: NotificationOrchestrator"
-Cohesion: 0.20
-Nodes (9): 1.1 Empirical Verification Test Suite & Execution Results, 1.2 Probed Dimensions & Empirical Findings, 1.3 Vulnerability Finding: Inner Query Error Swallowing in `markAsRead` & `markAllAsRead`, 1. Observation, 3. Caveats, 5. Verification Method, Adversarial Verification & Stress Test Handoff Report: NotificationOrchestrator, Vector A: Database Failure Simulation & Zero-Loss `error_log` Fallback (+1 more)
+### Community 98 - "LoggedOut"
+Cohesion: 0.14
+Nodes (5): logger(), LogoutFunctionality, LoggedOut, RedirectInterface, LogoutFunctionalityTest
 
 ### Community 99 - "NotificationEnhancementsTest"
-Cohesion: 0.10
+Cohesion: 0.13
 Nodes (4): AgentDocHelper, __construct(), NotificationEnhancementsTest, prepare()
 
 ### Community 102 - "Forensic Integrity Audit & Handoff Report"
 Cohesion: 0.13
 Nodes (14): 1.1 Source Code Integrity & Implementation Depth, 1.2 Automated Tool Execution & Verbatim Outputs, 1.3 Absence of Prohibited Patterns, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method (+6 more)
 
-### Community 103 - "Milestone M2 Quality & Adversarial Review Report: Notification Orchestration Engine"
-Cohesion: 0.13
-Nodes (14): 1.1 Integrity Violation Audit, 1.2 Independent Verification Tool Results, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion & Review Verdict, 5. Verification Method, 🏛️ Chamber 1: Strategic & Creative Crucible (+6 more)
+### Community 103 - "Milestone M1 Review & Adversarial Critique Report"
+Cohesion: 0.06
+Nodes (30): 1.1 Direct Code Inspection of `src/PushNotificationService.php`, 1.2 Automated Tool Execution Results, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method, 6. Review Findings & Structured Battle Matrix (+22 more)
 
 ### Community 106 - "ExplainerStyleAtlas"
 Cohesion: 0.23
 Nodes (5): ExplainerStyleAtlas, 1. Check Shared Media Primitives First, 2. Composition & Design Standards, 3. Previewing & Rendering, Remotion Video Studio
 
-### Community 107 - "AiEntertainmentService"
-Cohesion: 0.13
-Nodes (8): 4. Conclusion, Actionable Hardening Recommendation for Worker / Architect:, AiEntertainmentService, json_encode(), AiCreativeServicesTest, {closure#1}(), {closure#2}(), {closure#4}()
+### Community 108 - ".enforce"
+Cohesion: 0.14
+Nodes (3): BotGuard, BadRequestException, BotGuardTest
 
 ### Community 109 - "server.mjs"
 Cohesion: 0.25
@@ -620,8 +613,8 @@ Cohesion: 0.22
 Nodes (4): apiError(), apiSuccess(), ApiResponse, ApiResponseTest
 
 ### Community 113 - "ComplyCubeKycProvider"
-Cohesion: 0.20
-Nodes (3): InvalidWebhookSignatureException, KycProviderException, ComplyCubeKycProvider
+Cohesion: 0.13
+Nodes (4): KycProviderInterface, InvalidWebhookSignatureException, KycProviderException, ComplyCubeKycProvider
 
 ### Community 116 - "OAuthStateManager"
 Cohesion: 0.15
@@ -647,29 +640,21 @@ Nodes (12): 1. Executive Summary & Problem Statement, 2.1 Namespace & Directory 
 Cohesion: 0.16
 Nodes (11): 2.1 Universal CSRF Architecture, 2.2 Sequence Flow Diagram, 2. Proposed Architecture & Technical Design (The "How"), 3. Blast Radius & Cross-App Impact, 4. Failure Modes, Timeouts & Chaos Resilience, 5. Security Threat Model & Exploitation Proof-of-Concept, 6. Observability, Telemetry & Monitoring Plan (Ayo Adeyemi Review), 7. Rollback & Zero-Downtime Rollout Strategy (Tunde Olatunji Review) (+3 more)
 
-### Community 124 - "Master Engineering, Architecture & Security Governance (v5.1)"
-Cohesion: 0.15
-Nodes (11): 1. Execution & Triage Protocol (Zero-Stop Loop), 3. UI, UX & Product Standards, 4. Fatal PHP / MySQL / Alpine Traps (Avoid Always), 5. Verification & Empirical Proof Capsule (Done Criteria), 6. Domain Docs & Specialist Persona Routing (Load On-Demand), 7. Shared-Lib Package & Propagation Invariants (`modernman00/shared-lib`), Master Engineering, Architecture & Security Governance (v5.1), 1. The 10-Stage Zero-Stop Autonomous Loop (Mandatory on Every Task) (+3 more)
+### Community 124 - "Select"
+Cohesion: 0.06
+Nodes (18): 1. Execution & Triage Protocol (Zero-Stop Loop), 2. Non-Negotiable Technical & Security Invariants, 3. UI, UX & Product Standards, 4. Fatal PHP / MySQL / Alpine Traps (Avoid Always), 5. Verification & Empirical Proof Capsule (Done Criteria), 6. Domain Docs & Specialist Persona Routing (Load On-Demand), 7. Shared-Lib Package & Propagation Invariants (`modernman00/shared-lib`), Master Engineering, Architecture & Security Governance (v5.1) (+10 more)
 
 ### Community 127 - "GrowthAndConciergeAdminService"
-Cohesion: 0.07
-Nodes (8): GrowthAndConciergeAdminService, HermesPulseOrchestrator, ReaLegacyDeconstructor, AeoVisibilityEngine, GhostNewsletterEngine, OmniChannelPostizEngine, ShortsAndDubbingEngine, GrowthAndConciergeEnginesTest
-
-### Community 131 - "MicrosoftOAuthProvider"
-Cohesion: 0.16
-Nodes (4): MicrosoftOAuthProvider, OAuthException, OAuthTokenSet, OAuthUserProfile
-
-### Community 135 - ".fromArray"
-Cohesion: 0.15
-Nodes (3): AssetTagParser, ShotChainer, CinematicEngineTest
+Cohesion: 0.12
+Nodes (3): GrowthAndConciergeAdminService, AeoVisibilityEngine, GrowthAndConciergeEnginesTest
 
 ### Community 136 - "app.js"
 Cohesion: 0.29
 Nodes (11): app, askAgent(), bindEvents(), esc(), getFilteredRepos(), refreshScan(), render(), root (+3 more)
 
 ### Community 137 - "BRIEFING — 2026-09-24T07:12:45Z"
-Cohesion: 0.17
-Nodes (11): Artifact Index, Attack Surface, Audit Progress, Audit Scope, BRIEFING — 2026-09-24T07:12:45Z, Current Parent, 🔒 Key Constraints, Key Decisions Made (+3 more)
+Cohesion: 0.07
+Nodes (25): Artifact Index, Attack Surface, Audit Progress, Audit Scope, BRIEFING — 2026-09-24T07:12:45Z, Current Parent, 🔒 Key Constraints, Key Decisions Made (+17 more)
 
 ### Community 138 - "BRIEFING — 2026-09-24T06:40:40Z"
 Cohesion: 0.17
@@ -707,6 +692,10 @@ Nodes (11): 🤖 1. Applied Machine Learning & Sovereign AI Pod (ML/AI), 📊 2.
 Cohesion: 0.18
 Nodes (10): Artifact Index, Attack Surface, BRIEFING — 2026-09-24T08:18:00+01:00, Current Parent, 🔒 Key Constraints, Key Decisions Made, Loaded Skills, Mission (+2 more)
 
+### Community 152 - "BRIEFING — 2026-09-24T06:50:00Z"
+Cohesion: 0.25
+Nodes (7): Artifact Index, BRIEFING — 2026-09-24T06:50:00Z, Current Parent, 🔒 Key Constraints, Key Decisions Made, Mission, 🔒 My Identity
+
 ### Community 153 - "Orchestrator Final Handoff Report: World-Class PWA Notification System"
 Cohesion: 0.18
 Nodes (10): 1. Milestone State, 2. Active Subagents, 3. Observation, 4. Logic Chain, 5. Caveats, 6. Conclusion, 7. Verification Method, 8. Key Artifacts (+2 more)
@@ -728,8 +717,8 @@ Cohesion: 0.18
 Nodes (11): with, asset_content_type, asset_name, asset_path, coverage, extensions, key, path (+3 more)
 
 ### Community 159 - ".checkInput"
-Cohesion: 0.12
-Nodes (3): InnerJoin, LeftJoin, RightJoin
+Cohesion: 0.09
+Nodes (4): InnerJoin, LeftJoin, RightJoin, UtilityTest
 
 ### Community 160 - "session.php"
 Cohesion: 0.18
@@ -745,19 +734,23 @@ Nodes (10): contrastRatio(), getEffectiveBackground(), getSelector(), isDarkText
 
 ### Community 163 - "NotificationOrchestrator"
 Cohesion: 0.05
-Nodes (36): Artifact Index, BRIEFING — 2026-09-24T06:50:00Z, Current Parent, Investigation State, 🔒 Key Constraints, Key Decisions Made, Mission, 🔒 My Identity (+28 more)
+Nodes (25): 1.1 Source Code Inspection: `src/PushNotificationService.php` (275 lines), 1.2 Source Code Inspection: `src/NotificationOrchestrator.php` (350 lines), 1.3 Client Integration: `helpers/pwa-notifications.js` (175 lines), 1.4 Dependencies & Project Configuration: `composer.json`, 1.5 Testing Architecture & Current Status in `tests/`, 1. Observation, 3. Caveats, 4. Conclusion & Actionable Gap Matrix (+17 more)
+
+### Community 164 - "OAuthUserProfile"
+Cohesion: 0.24
+Nodes (3): OAuthException, OAuthTokenSet, OAuthUserProfile
 
 ### Community 166 - "UniversalPosterStudioController.php"
-Cohesion: 0.13
-Nodes (16): 1. Executive Summary & Background, 3. Files Modified & Added, 4.1 PHP Static Syntax Verification (`php -l`), 4.2 PHPUnit Automated Test Suite, 4.3 JavaScript Core Library Suite (`@modernman00/shared-js-lib`), 4.4 Live Browser Automated Verification & Visual Captures, 4. Empirical Proof Capsule, 5. Artifact Directory References (+8 more)
+Cohesion: 0.31
+Nodes (7): loadPreset(), reloadSubjectPhoto(), renderArchetypeCards(), showToast(), syncInputsFromEngine(), syncRatioButtons(), updateSectorUi()
 
-### Community 168 - "BRIEFING — 2026-09-24T06:47:30Z"
-Cohesion: 0.22
-Nodes (8): Artifact Index, BRIEFING — 2026-09-24T06:47:30Z, Current Parent, Investigation State, 🔒 Key Constraints, Key Decisions Made, Mission, 🔒 My Identity
+### Community 167 - "Handoff Report — Sentinel"
+Cohesion: 0.29
+Nodes (6): 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method, Handoff Report — Sentinel
 
 ### Community 169 - "Victory Audit Handoff Report"
-Cohesion: 0.22
-Nodes (8): 1.2 Cheating Detection & Integrity Forensics, 1.3 Independent Execution Results, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method, Victory Audit Handoff Report
+Cohesion: 0.20
+Nodes (9): 1.1 Scope & Code Changes, 1.2 Cheating Detection & Integrity Forensics, 1.3 Independent Execution Results, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5. Verification Method (+1 more)
 
 ### Community 170 - "Milestone M2 Handoff Report: Orchestration, Cross-Device Sync & Delivery Audit Trail"
 Cohesion: 0.20
@@ -768,24 +761,24 @@ Cohesion: 0.20
 Nodes (9): 1. Problem Statement & User Value (The "Why"), 2. Proposed Architecture & Technical Design (The "How"), 3. Blast Radius & Cross-App Ripple Effects, 4. Failure Modes, Timeouts & Chaos Resilience, 5. Security Threat Model & Exploitation Proof-of-Concept, 6. Observability, Telemetry & Monitoring Plan, 7. Rollback & Zero-Downtime Rollout Strategy, 8. Definition of Done (DoD) Sign-Off Checklist (+1 more)
 
 ### Community 176 - "pwa-notifications.js"
-Cohesion: 0.11
-Nodes (24): 1.1 Existing Push Implementation in `PushNotificationService.php`, 1.2 Multi-Channel Notification Orchestrator, 1.3 Static Analysis & Quality Gate Baseline, 1. Observation, 2.1 Push Service Endpoint SSRF Vulnerability Analysis, 2.2 VAPID RFC 8292 and RFC 8291 Payload Encryption, 2.3 Bounded cURL and Network Timeout Constraints (David Gate 4), 2.4 Static Analysis and Test Infrastructure (+16 more)
+Cohesion: 0.12
+Nodes (15): 1.1 Existing Push Implementation in `PushNotificationService.php`, 1.2 Multi-Channel Notification Orchestrator, 1.3 Static Analysis & Quality Gate Baseline, 1. Observation, 2.1 Push Service Endpoint SSRF Vulnerability Analysis, 2.2 VAPID RFC 8292 and RFC 8291 Payload Encryption, 2.3 Bounded cURL and Network Timeout Constraints (David Gate 4), 2.4 Static Analysis and Test Infrastructure (+7 more)
 
 ### Community 178 - "dom_audit_test.mjs"
 Cohesion: 0.24
 Nodes (6): auditSource, cleanReport, createMockElement(), eyebrows, runAuditOnElements(), slopReport
 
-### Community 185 - "UnauthorisedException"
-Cohesion: 0.10
-Nodes (6): JWTTokenValidator, CheckToken, UnauthorisedException, LoginAdminFunctionality, LoginUtility, Token
+### Community 181 - "SubmitPostData.php"
+Cohesion: 0.21
+Nodes (4): FileUploadProcess, GetRequestData, {closure#2}(), SubmitForm
 
 ### Community 186 - "Test Coverage"
 Cohesion: 0.14
 Nodes (13): Adding New Tests, Authentication Classes, Communication Classes, Core Classes, Exception Classes, Notes, Running Specific Tests, Setup (+5 more)
 
-### Community 188 - ".limit"
-Cohesion: 0.21
-Nodes (4): TooManyRequestsException, consume(), isAccepted(), Limiter
+### Community 188 - "pwa-notifications.js"
+Cohesion: 0.44
+Nodes (9): dismissToast(), escapeHtml(), handleIncomingNotification(), sanitizeSafeUrl(), sendPresenceHeartbeat(), showFloatingToast(), syncWithServer(), updateAppBadge() (+1 more)
 
 ### Community 189 - "Original User Request"
 Cohesion: 0.22
@@ -819,9 +812,9 @@ Nodes (5): 1. Problem Statement & User Value (The "Why"), Context & Motivation, 
 Cohesion: 0.50
 Nodes (3): 1. Zero-Dependency Game & Canvas Architecture, 2. Multiplayer State & Viral Mechanics, 🎮 Interactive Gaming, Canvas & Viral Loops Governance
 
-### Community 202 - "Project: World-Class PWA Notification System (Shared-Lib)"
-Cohesion: 0.22
-Nodes (8): Architecture, Code Layout, Feature Inventory, Interface Contracts, Milestones, NotificationOrchestrator Public API, Project: World-Class PWA Notification System (Shared-Lib), PushNotificationService Public API
+### Community 202 - "NotificationOrchestrator"
+Cohesion: 0.10
+Nodes (19): Vector C: Malformed/Null Inputs, SQL Injection, XSS & Priority Fuzzing, Investigation State, 2. Logic Chain, Feature Inventory, 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion (+11 more)
 
 ### Community 204 - "2. Technical Pillars"
 Cohesion: 0.25
@@ -831,9 +824,9 @@ Nodes (7): 🤖 1. Applied ML & Sovereign AI, 1. Core Mandate: Zero Unnecessary 
 Cohesion: 0.32
 Nodes (5): csrf_field(), csrfField(), csrfToken(), csrfValidate(), CsrfMiddleware
 
-### Community 207 - "Technical Approval Team (TAT) Board Review & Governance Dossier"
-Cohesion: 0.29
-Nodes (6): 🏛️ Chamber 1: Strategic & Creative Crucible, 🔧 Chamber 2: BRATS Systemic Engineering Audit, 🛡️ Chamber 3: Red Team Adversarial Gauntlet, ⚖️ Chamber 4: Gatewatchers & Executive Clearance, 🏛️ Final Executive Sign-Off, Technical Approval Team (TAT) Board Review & Governance Dossier
+### Community 207 - "Project: World-Class PWA Notification System (Shared-Lib)"
+Cohesion: 0.25
+Nodes (7): Architecture, Code Layout, Interface Contracts, Milestones, NotificationOrchestrator Public API, Project: World-Class PWA Notification System (Shared-Lib), PushNotificationService Public API
 
 ### Community 210 - "1. Core Operating Principles: The Zero-Compromise Standard"
 Cohesion: 0.29
@@ -843,13 +836,13 @@ Nodes (7): 1.1 The Proactive Quality Mandate (No Quality Dilution), 1.2 The High
 Cohesion: 0.29
 Nodes (6): 1. Executive Front-Door & Fast-Path Triage (Jumoke's Mandate) ⚡, 2. Non-Negotiable Agent Operational Rules, 3. Essential CLI & Validation Commands, 4. Key Architectural & Runtime Shields (Quick Reference), 5. Git & Shared-Lib Release Hygiene, 🏢 Claude Code & Engineering Operations Guide (`CLAUDE.md`)
 
+### Community 212 - "Adversarial Verification & Stress Test Handoff Report: NotificationOrchestrator"
+Cohesion: 0.20
+Nodes (9): 1.1 Empirical Verification Test Suite & Execution Results, 1.2 Probed Dimensions & Empirical Findings, 1.3 Vulnerability Finding: Inner Query Error Swallowing in `markAsRead` & `markAllAsRead`, 1. Observation, 3. Caveats, 5. Verification Method, Adversarial Verification & Stress Test Handoff Report: NotificationOrchestrator, Vector A: Database Failure Simulation & Zero-Loss `error_log` Fallback (+1 more)
+
 ### Community 213 - "on"
 Cohesion: 0.29
 Nodes (7): on, pull_request, push, release, branches, branches, types
-
-### Community 215 - "5-Component Handoff Report"
-Cohesion: 0.33
-Nodes (6): 1. Observation, 2. Logic Chain, 3. Caveats, 4. Conclusion, 5-Component Handoff Report, 5. Verification Method
 
 ### Community 217 - "RFC-012: Sovereign Kinship & Event Video Studio (18-Capability Procedural & WASM Architecture)"
 Cohesion: 0.40
@@ -867,9 +860,9 @@ Nodes (5): name, runs-on, jobs, code-quality, name
 Cohesion: 0.33
 Nodes (6): test, php-version, matrix, name, runs-on, strategy
 
-### Community 228 - "VisionTransport"
-Cohesion: 0.27
-Nodes (4): 2. Design, CurlVisionTransport, VisionTransport, FakeTransport
+### Community 224 - ".enforce"
+Cohesion: 0.32
+Nodes (3): AuthGateMiddleware, PasswordResetFunctionality, PwdRecoveryCodeFunctionality
 
 ### Community 229 - "Sovereign Deployment & Cross-App Sync Runbook"
 Cohesion: 0.33
@@ -899,6 +892,10 @@ Nodes (5): if, name, needs, runs-on, deploy
 Cohesion: 0.47
 Nodes (4): add_unique_phpunit(), add_unique_verify(), PATH, autonomous_gate.sh script
 
+### Community 241 - "json_encode"
+Cohesion: 0.13
+Nodes (7): 4. Conclusion, Actionable Hardening Recommendation for Worker / Architect:, ErrorCollector, json_encode(), {closure#1}(), {closure#2}(), {closure#4}()
+
 ### Community 243 - "Shared-Library Media & Graphics Audit"
 Cohesion: 0.40
 Nodes (4): 1. Existing `shared-js-lib` Primitives to Inspect First, 2. Existing `shared-lib` Primitives to Inspect First, 3. Non-Negotiable Media Rules, Shared-Library Media & Graphics Audit
@@ -923,32 +920,40 @@ Nodes (3): Drop a Raw Voice Dump or One-Liner and Walk Away, Optional Starter Co
 Cohesion: 0.50
 Nodes (3): 1. Open or Scan with Portfolio Control, 2. Single-Flight Gate Execution (Invariant #13), Portfolio Ops & Drift Audit
 
-### Community 316 - "Delete"
-Cohesion: 0.19
-Nodes (7): 2. Non-Negotiable Technical & Security Invariants, Delete, DeleteFn, 1. Zero-Surface-Answer Invariant (Turn 1 Mandatory), 2. David's 4 Structural Gates (Gatewatcher), 3. 4-Lens Review Matrix & TAT Consensus, Portfolio TAT & Principal Code Forensics
+### Community 257 - "RFC-0012: Universal Post-Login & App-Open Biometric Passkey Activation UI"
+Cohesion: 0.33
+Nodes (5): 1. Context & Problem Statement, 2.2 Client-Side Native Activation Engine (`PasskeyPromptManager` in `@modernman00/shared-js-lib`), 2. Architecture & Data Flow, 3. Security & Failure Modes, RFC-0012: Universal Post-Login & App-Open Biometric Passkey Activation UI
 
-### Community 319 - "bindCapsule"
+### Community 318 - "🔧 Issues Identified & Status"
+Cohesion: 0.33
+Nodes (6): 1. Namespace/Class Loading Issues, 2. Environment Dependencies, 3. View Rendering Dependencies, 🔧 Issues Identified & Status, ✅ Successfully Working Tests, Test Results Summary
+
+### Community 320 - "GrowthAndConciergeEnginesTest.php"
+Cohesion: 0.10
+Nodes (5): HermesPulseOrchestrator, ReaLegacyDeconstructor, GhostNewsletterEngine, OmniChannelPostizEngine, ShortsAndDubbingEngine
+
+### Community 324 - "bindCapsule"
 Cohesion: 0.70
 Nodes (4): bindCapsule(), speakText(), stepTour(), switchScene()
 
 ## Knowledge Gaps
 - **4 isolated node(s):** `PATH`, `PATH`, `PATH`, `components.urlLinkPill`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1463 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **174 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1462 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **180 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `json_encode()` connect `AiEntertainmentService` to `SovereignVideoJobHandler`, `CashRunwayPredictorTest`, `.connect2`, `ResilientWebSearchService`, `.showError`, `NotFoundException`, `UniversalPosterSynthesisServiceTest`, `EcosystemPromoService`, `HuggingFaceInferenceGateway`, `MicrosoftOAuthProvider`, `ExplainerStoryboard`, `.setMockConnection`, `AgenticBehaviourGuard`, `VectorEngine`, `helpers.php`, `.log`, `PDOException`, `Utility`, `ValidationException`, `SeasonalThemeRenderer`, `DigitalContractEngine`, `WebAuthnService`, `ReferenceBrief`, `.checkInput`, `Textlocal`, `.sendPush`, `DocumentVisionEngine`, `MenuVisionExtractorTest`, `PageTranslatorTest`, `WorldStudio`, `SovereignBroadcaster`, `AiVisionService`, `BRIEFING — 2026-09-24T07:16:00Z`, `MenuVisionExtractor`, `ResilientAiChat`, `ProductionBundlesTest`, `SeoEngine`, `verify_web_search_e2e_and_poc.php`, `.dispatch`, `.isAllowedEndpoint`, `WholeSiteScanner`, `BaseAdminAuthTrustedDeviceTest`, `I18n`, `.send`, `MenuVisionExtractorTest.php`, `.make`, `.buildStoryboard`, `Throwable`, `ErrorHandlerTest`, `4. Non-Negotiable Engineering & Code Standards`, `PHPUnit\Framework\TestCase`, `SovereignSmsEngine`, `Textlocal.php`, `CorsHandlerTest`, `Adversarial Verification & Stress Test Handoff Report: NotificationOrchestrator`, `NotificationEnhancementsTest`, `SecurityHandler`, `.synthesise`, `BuildFormBulma`, `ApiResponse`, `ErrorCollector`, `ComplyCubeKycProvider`, `DiscordOAuthProvider`, `OAuthStateManager`, `MockKycProvider`, `OAuthProvidersTest.php`?**
-  _High betweenness centrality (0.140) - this node is a cross-community bridge._
-- **Are the 113 inferred relationships involving `json_encode()` (e.g. with `4. Non-Negotiable Engineering & Code Standards` and `Attack Surface`) actually correct?**
-  _`json_encode()` has 113 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `json_encode()` connect `json_encode` to `SovereignVideoJobHandler`, `CashRunwayPredictorTest`, `.connect2`, `ResilientWebSearchService`, `.registerDevice`, `MicrosoftOAuthProvider`, `EcosystemPromoService`, `AiServicesTest`, `ExplainerStoryboard`, `UniversalPosterStudioController`, `.setMockConnection`, `VectorEngine`, `helpers.php`, `.log`, `PDOException`, `Utility`, `ValidationException`, `SeasonalThemeRenderer`, `DigitalContractEngine`, `.showError`, `WebAuthnService`, `ReferenceBrief`, `.checkInput`, `Textlocal`, `.sendPush`, `DocumentVisionEngine`, `WorldStudio`, `SovereignBroadcaster`, `BRIEFING — 2026-09-24T07:16:00Z`, `MenuVisionExtractorTest`, `ResilientAiChat`, `ProductionBundlesTest`, `SeoEngine`, `.dispatch`, `.isAllowedEndpoint`, `WholeSiteScanner`, `Textlocal.php`, `verify_web_search_e2e_and_poc.php`, `NotificationOrchestrator`, `I18n`, `.send`, `.make`, `.buildStoryboard`, `Throwable`, `Adversarial Verification & Stress Test Handoff Report: NotificationOrchestrator`, `.sendEmailGeneral`, `ErrorHandlerTest`, `AgenticBehaviourGuard`, `LinkedInOAuthProvider`, `4. Non-Negotiable Engineering & Code Standards`, `MonteCarloDecisionEngine`, `SovereignSmsEngine`, `CorsHandlerTest`, `SecurityHandler`, `.synthesise`, `BuildFormBulma`, `AiEntertainmentService`, `ApiResponse`, `ComplyCubeKycProvider`, `BaseAdminAuthTrustedDeviceTest`, `MockKycProvider`, `OAuthStateManager`, `OAuthProvidersTest.php`?**
+  _High betweenness centrality (0.126) - this node is a cross-community bridge._
+- **Are the 114 inferred relationships involving `json_encode()` (e.g. with `4. Non-Negotiable Engineering & Code Standards` and `Attack Surface`) actually correct?**
+  _`json_encode()` has 114 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `PATH`, `PATH`, `PATH` to the rest of the system?**
   _4 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `SovereignVideoJobHandler` be split into smaller, more focused modules?**
-  _Cohesion score 0.06627175120325805 - nodes in this community are weakly interconnected._
-- **Why does `InvalidArgumentException` connect `InvalidArgumentException` to `StrategicBriefSynthesizer`, `.login`, `.showError`, `NotFoundException`, `HttpException`, `ExplainerStoryboard`, `Sanitise`, `FormBuilder`, `VectorEngine`, `PDOException`, `DigitalContractEngine`, `SovereignVideoRenderer`, `SovereignBroadcaster`, `Db`, `SmartShiftAllocatorTest`, `BlogAdminService`, `UniversalPosterSynthesisService.php`, `SovereignMediaEngine`, `UnauthorisedException`, `BuildFormBStrap`, `numbers.php`, `SeoEngine`, `bindCapsule`, `.getLogger`, `RentReliabilityPredictor`, `.buildStoryboard`, `JwtHandler`, `FormBuilderBulma`, `ExplainerCoreTest`, `PHPUnit\Framework\TestCase`, `AlgorithmicUnderwriter`, `VisualSupremacyService`, `BuildFormBulma`, `OAuthAccountRepository`, `GrowthAndConciergeAdminService`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+  _Cohesion score 0.059921710328214396 - nodes in this community are weakly interconnected._
+- **Why does `InvalidArgumentException` connect `InvalidArgumentException` to `StrategicBriefSynthesizer`, `.registerDevice`, `NotFoundException`, `HttpException`, `ExplainerStoryboard`, `Sanitise`, `FormBuilder`, `VectorEngine`, `PDOException`, `DigitalContractEngine`, `SovereignVideoRenderer`, `SchemaMigrationRunner`, `SovereignBroadcaster`, `Db`, `PasswordResetFunctionality.php`, `SmartShiftAllocatorTest`, `BlogAdminService`, `UniversalPosterSynthesisService.php`, `.login`, `SovereignMediaEngine`, `SeoEngine`, `FormBuilderBulma`, `GrowthAndConciergeEnginesTest.php`, `numbers.php`, `bindCapsule`, `.getLogger`, `RentReliabilityPredictor`, `.buildStoryboard`, `JwtHandler`, `ExplainerCoreTest`, `MonteCarloDecisionEngine`, `AlgorithmicUnderwriter`, `LoginFunctionalityTest.php`, `VisualSupremacyService`, `BuildFormBulma`, `OAuthAccountRepository`, `GrowthAndConciergeAdminService`?**
+  _High betweenness centrality (0.089) - this node is a cross-community bridge._
 - **Are the 11 inferred relationships involving `ValidationException` (e.g. with `.formAndMatchQuery()` and `.formAndMatchQuery()`) actually correct?**
   _`ValidationException` has 11 INFERRED edges - model-reasoned connections that need verification._
 - **Should `AtgUniversalPosterEngine` be split into smaller, more focused modules?**

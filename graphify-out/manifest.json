@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "config/version.php": {
-    "mtime": 1796260940.8943505,
-    "seen": 1796388009.988671,
-    "ast_hash": "38b8c6b762fdee8a1a39128785b1ea65",
+    "mtime": 1796526987.5360916,
+    "seen": 1796527108.477761,
+    "ast_hash": "60d74623d92ab7383df31a3746a5f67d",
     "semantic_hash": ""
   },
   "deprecated/JWTTokenValidator.php": {
@@ -138,9 +138,9 @@
     "semantic_hash": ""
   },
   "helpers/helpers.php": {
-    "mtime": 1794845709.6836104,
-    "seen": 1796220818.046814,
-    "ast_hash": "161b0e01289c9904f6ed786f65be5db0",
+    "mtime": 1796527153.003061,
+    "seen": 1796527216.9503171,
+    "ast_hash": "05c249b42446cc90a2b04f06278aa347",
     "semantic_hash": ""
   },
   "helpers/hyper-reality-3d-engine.js": {
@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "src/Ai/AiEntertainmentService.php": {
-    "mtime": 1792969340.980691,
-    "seen": 1796220818.0468638,
-    "ast_hash": "2473bc2b375be4e3f84a6272c2448d8c",
+    "mtime": 1796515953.3005435,
+    "seen": 1796527108.4793432,
+    "ast_hash": "affcf1ec4aaa332182ed6dd0f8191cea",
     "semantic_hash": ""
   },
   "src/Ai/AiHealthCheckService.php": {
@@ -540,9 +540,9 @@
     "semantic_hash": ""
   },
   "src/Ai/ResilientAiChat.php": {
-    "mtime": 1794595774.480643,
-    "seen": 1796220818.046871,
-    "ast_hash": "d21bba7f98c9124e095a546fcc53d4e1",
+    "mtime": 1796515952.8929904,
+    "seen": 1796527108.4794838,
+    "ast_hash": "c59d0ab8a0fc9bd48d0bfda2566903d1",
     "semantic_hash": ""
   },
   "src/Ai/ResilientWebSearchService.php": {
@@ -1296,9 +1296,9 @@
     "semantic_hash": ""
   },
   "src/Sanitise/Sanitise.php": {
-    "mtime": 1794845709.774948,
-    "seen": 1796220818.046975,
-    "ast_hash": "921ec6f7155f3ad0d5ee7f356de24275",
+    "mtime": 1796527153.4790676,
+    "seen": 1796527216.9547079,
+    "ast_hash": "c39401d65096ed7880f6d51bf7fc0267",
     "semantic_hash": ""
   },
   "src/Sanitise/Validate.php": {
@@ -1458,9 +1458,9 @@
     "semantic_hash": ""
   },
   "src/Utility.php": {
-    "mtime": 1793228248.3553588,
-    "seen": 1796220818.046997,
-    "ast_hash": "bb55d5a5c9a99608ed2648d912eee08f",
+    "mtime": 1796526987.2782555,
+    "seen": 1796527108.482786,
+    "ast_hash": "63497ca8e4f5581eb153662ec05720e0",
     "semantic_hash": ""
   },
   "src/VirusScan.php": {
@@ -1620,9 +1620,9 @@
     "semantic_hash": ""
   },
   "src/functionality/WebAuthnService.php": {
-    "mtime": 1795471721.12385,
-    "seen": 1796220818.04702,
-    "ast_hash": "6226f5ebf009bcbb10aabab45abc80e6",
+    "mtime": 1796410905.5607412,
+    "seen": 1796413938.9689338,
+    "ast_hash": "ba18dad6bd2faaa54196a476e50a0b46",
     "semantic_hash": ""
   },
   "src/functionality/middleware/AuthGateMiddleware.php": {
@@ -1938,9 +1938,9 @@
     "semantic_hash": ""
   },
   "tests/LoginUtilityTest.php": {
-    "mtime": 1794013202.6527815,
-    "seen": 1796220818.0470662,
-    "ast_hash": "02f2ee159204ac3aa125976b7f802239",
+    "mtime": 1796527002.7220562,
+    "seen": 1796527108.484295,
+    "ast_hash": "0cf310382035ef6f8ac91e02f4c4c00f",
     "semantic_hash": ""
   },
   "tests/Media/PythonSidecarLiveTest.php": {
@@ -2040,9 +2040,9 @@
     "semantic_hash": ""
   },
   "tests/SanitiseTest.php": {
-    "mtime": 1794013140.768956,
-    "seen": 1796220818.047081,
-    "ast_hash": "434d8fba7198a2082dd3a59fc1fba007",
+    "mtime": 1796527153.7229705,
+    "seen": 1796527216.957537,
+    "ast_hash": "d8921d990f605d3b90ea40119b4d089c",
     "semantic_hash": ""
   },
   "tests/SecureSessionTest.php": {
@@ -2202,9 +2202,9 @@
     "semantic_hash": ""
   },
   "tests/UtilityTest.php": {
-    "mtime": 1791545009.1669905,
-    "seen": 1796220818.047106,
-    "ast_hash": "cd01ce82d647a61e97ec10b9a247c88e",
+    "mtime": 1796527002.9849694,
+    "seen": 1796527108.485163,
+    "ast_hash": "a277da39c1a924cb3cce5f6fdb88f2f4",
     "semantic_hash": ""
   },
   "tests/ValidateTest.php": {
@@ -2226,9 +2226,9 @@
     "semantic_hash": ""
   },
   "tests/WebAuthnServiceTest.php": {
-    "mtime": 1795471735.7869806,
-    "seen": 1796220818.0471098,
-    "ast_hash": "c745e925f50394ccaaebb4dd6d09d28b",
+    "mtime": 1796410908.051879,
+    "seen": 1796413938.972391,
+    "ast_hash": "6037b06e8fdb1c69c975494497e6da13",
     "semantic_hash": ""
   },
   "tests/WholeSiteScannerTest.php": {
@@ -3174,9 +3174,9 @@
     "semantic_hash": ""
   },
   "src/Auth/OAuth/AbstractOAuthProvider.php": {
-    "mtime": 1796387403.0987515,
-    "seen": 1796388009.990837,
-    "ast_hash": "306e8712bdbd40698d8c2d062d4f8f9b",
+    "mtime": 1796411871.785814,
+    "seen": 1796413938.963938,
+    "ast_hash": "4de27d836168cb58ac74a77f6a2ee694",
     "semantic_hash": ""
   },
   "src/Auth/OAuth/DiscordOAuthProvider.php": {
@@ -3198,9 +3198,9 @@
     "semantic_hash": ""
   },
   "src/Auth/OAuth/LinkedInOAuthProvider.php": {
-    "mtime": 1796388229.3531127,
-    "seen": 1796388350.7198331,
-    "ast_hash": "aa9fe81d1b2281955518df090913ac1b",
+    "mtime": 1796411871.163499,
+    "seen": 1796413938.964021,
+    "ast_hash": "63b4e4136a9f14138ce9d617b97d2a1c",
     "semantic_hash": ""
   },
   "src/Auth/OAuth/MicrosoftOAuthProvider.php": {
@@ -3270,9 +3270,9 @@
     "semantic_hash": ""
   },
   "tests/Auth/OAuth/OAuthProvidersTest.php": {
-    "mtime": 1796397008.8320756,
-    "seen": 1796397034.010133,
-    "ast_hash": "561f92e9e9e8de89d85a8dba9eb06e22",
+    "mtime": 1796411873.010307,
+    "seen": 1796413938.969527,
+    "ast_hash": "cf46e60a543f6416641dc4c81bb83429",
     "semantic_hash": ""
   },
   "tests/Auth/OAuth/OAuthStateManagerTest.php": {
@@ -3309,6 +3309,18 @@
     "mtime": 1796404422.0396876,
     "seen": 1796404457.4864068,
     "ast_hash": "2d0200cb7b4d9daa31e8457fdc9f340f",
+    "semantic_hash": ""
+  },
+  "src/Database/SchemaMigrationRunner.php": {
+    "mtime": 1796413782.2018547,
+    "seen": 1796413938.964855,
+    "ast_hash": "57b5d04ac9ab01e44d5c60dd12f32512",
+    "semantic_hash": ""
+  },
+  "tests/Database/SchemaMigrationRunnerTest.php": {
+    "mtime": 1796413782.8787684,
+    "seen": 1796413938.969839,
+    "ast_hash": "1e422cb03211e26cba4843cf51f99b41",
     "semantic_hash": ""
   },
   "tools/modernman-portfolio-plugin/mcp-server/package-lock.json": {

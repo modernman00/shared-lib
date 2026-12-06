@@ -62,17 +62,19 @@ final class ResilientAiChat
         $scrubbedMessages = AiPrivacyGuard::scrubMessages($messages);
 
         // 1. TIER 1 (First Line): Free Sovereign Hugging Face Serverless API (£0)
-        $hfModel = (string)($options['hf_model'] ?? $_ENV['HF_FALLBACK_MODEL'] ?? 'meta-llama/Llama-3.2-3B-Instruct');
-        $hfResult = $this->hfGateway->chatCompletion($scrubbedMessages, $hfModel, $options);
+        if (empty($options['skip_hf'])) {
+            $hfModel = (string)($options['hf_model'] ?? $_ENV['HF_FALLBACK_MODEL'] ?? 'meta-llama/Llama-3.2-3B-Instruct');
+            $hfResult = $this->hfGateway->chatCompletion($scrubbedMessages, $hfModel, $options);
 
-        if ($hfResult !== null && isset($hfResult['choices'][0]['message']['content']) && trim((string)$hfResult['choices'][0]['message']['content']) !== '') {
-            return [
-                'success'  => true,
-                'content'  => (string)$hfResult['choices'][0]['message']['content'],
-                'provider' => 'HuggingFace (Free Tier 1)',
-                'model'    => $hfModel,
-                'error'    => null,
-            ];
+            if ($hfResult !== null && isset($hfResult['choices'][0]['message']['content']) && trim((string)$hfResult['choices'][0]['message']['content']) !== '') {
+                return [
+                    'success'  => true,
+                    'content'  => (string)$hfResult['choices'][0]['message']['content'],
+                    'provider' => 'HuggingFace (Free Tier 1)',
+                    'model'    => $hfModel,
+                    'error'    => null,
+                ];
+            }
         }
 
         // 1b–3. OpenAI-Compatible Waterfall: Free Tiers (Gemini, Cloudflare) -> Commercial (DeepSeek, OpenAI)

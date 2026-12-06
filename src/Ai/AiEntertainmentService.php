@@ -97,10 +97,12 @@ class AiEntertainmentService
         if ($response !== null && !empty($response['choices'][0]['message']['content'])) {
             $content = (string)$response['choices'][0]['message']['content'];
         } else {
-            // Gate 2 Fallback: Multi-tier chat fallback (DeepSeek -> OpenAI -> HF)
+            // Gate 2 Fallback: Multi-tier chat fallback (Gemini -> Cloudflare -> DeepSeek -> OpenAI),
+            // skipping duplicate HF call since $this->gateway->chatCompletion() already ran.
             $content = $this->dispatchFallbackChat($messages, [
                 'max_tokens' => 1024,
                 'temperature' => 0.7,
+                'skip_hf' => true,
             ]);
         }
 
