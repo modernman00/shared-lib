@@ -61,6 +61,30 @@ class UtilityTest extends TestCase
         $this->assertEquals('ltscriptgtalertquotHiquotltscriptgt', $result);
     }
 
+    public function testCheckInputPreservesPlusWhileStrippingTagsAndControlChars(): void
+    {
+        $this->assertSame('name+partytest@gmail.com', Utility::checkInput('name+partytest@gmail.com'));
+        $this->assertSame('+44 7123 456789', Utility::checkInput('+44 7123 456789'));
+
+        $sanitised = Utility::checkInput("<script>x</script>hi+there\x00\x07");
+        $this->assertStringNotContainsString('<script>', $sanitised);
+        $this->assertStringNotContainsString('<', $sanitised);
+        $this->assertStringNotContainsString('>', $sanitised);
+        $this->assertDoesNotMatchRegularExpression('/[\x00-\x1F]/', $sanitised);
+        $this->assertStringContainsString('hi+there', $sanitised);
+    }
+
+    public function testCheckInputEmailPreservesPlusAndAvoidsHtmlEntityCorruption(): void
+    {
+        $this->assertSame('name+tag@gmail.com', Utility::checkInputEmail('name+tag@gmail.com'));
+        $this->assertSame("o'brien+tag@example.com", Utility::checkInputEmail("o'brien+tag@example.com"));
+
+        $sanitised = Utility::checkInputEmail('<script>alert(1)</script>name+tag@gmail.com');
+        $this->assertStringContainsString('name+tag@gmail.com', $sanitised);
+        $this->assertStringNotContainsString('<script>', $sanitised);
+        $this->assertStringNotContainsString('&lt', $sanitised);
+    }
+
     public function testIsLocalEnv() {
         $_ENV['APP_ENV'] = 'development';
         $this->assertTrue(Utility::isLocalEnv());

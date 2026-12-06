@@ -74,4 +74,26 @@ class LoginUtilityTest extends TestCase
         $this->assertTrue(method_exists(LoginUtility::class, 'findOneColUsingEmail'));
         $this->assertTrue(method_exists(\Src\Token::class, 'generateUpdateTableWithToken')); // moved from LoginUtility
     }
+
+    public function testGetSanitisedInputDataPreservesPlusInEmailAndPhone(): void
+    {
+        $previousToken = $_SESSION['token'] ?? null;
+        unset($_SESSION['token']);
+
+        try {
+            $clean = LoginUtility::getSanitisedInputData([
+                'email' => 'name+partytest@gmail.com',
+                'phone' => '+44 7123 456789',
+                'name' => 'Alex',
+            ]);
+
+            $this->assertSame('name+partytest@gmail.com', $clean['email']);
+            $this->assertSame('+44 7123 456789', $clean['phone']);
+            $this->assertSame('Alex', $clean['name']);
+        } finally {
+            if ($previousToken !== null) {
+                $_SESSION['token'] = $previousToken;
+            }
+        }
+    }
 }

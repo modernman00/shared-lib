@@ -153,4 +153,55 @@ class SanitiseTest extends TestCase
         $this->assertEquals('Wally Doe', $cleanData['name']);
         $this->assertEquals('wally@example.com', $cleanData['email']);
     }
+
+    public function testPreservesPlusInSubaddressedEmailsAndE164Phones(): void
+    {
+        $sanitise = new Sanitise([
+            'email' => 'name+partytest@gmail.com',
+            'contact_email' => 'host+vip@gmail.com',
+            'hostEmail' => 'lead+2026@example.co.uk',
+            'phone' => '+44 7123 456789',
+            'mobile' => '+1 415 555 0199',
+        ]);
+
+        $cleanData = $sanitise->getCleanData();
+
+        $this->assertSame([], $sanitise->getErrors());
+        $this->assertSame('name+partytest@gmail.com', $cleanData['email']);
+        $this->assertSame('host+vip@gmail.com', $cleanData['contact_email']);
+        $this->assertSame('lead+2026@example.co.uk', $cleanData['hostEmail']);
+        $this->assertSame('+44 7123 456789', $cleanData['phone']);
+        $this->assertSame('+1 415 555 0199', $cleanData['mobile']);
+    }
+
+    public function testNonAddressEmailNamedFieldsPreserveSpacesAndPunctuation(): void
+    {
+        $sanitise = new Sanitise([
+            'email_subject' => 'Welcome to PartyPlatform!',
+            'email_body' => 'Hi Alex, see you at 7pm.',
+            'voicemail' => 'Leave a message after the tone!',
+        ]);
+
+        $cleanData = $sanitise->getCleanData();
+
+        $this->assertSame([], $sanitise->getErrors());
+        $this->assertSame('Welcome to PartyPlatform!', $cleanData['email_subject']);
+        $this->assertSame('Hi Alex, see you at 7pm.', $cleanData['email_body']);
+        $this->assertSame('Leave a message after the tone!', $cleanData['voicemail']);
+    }
+
+    public function testGlobalCheckInputPreservesPlusWhileStrippingHtmlAndControlChars(): void
+    {
+        $this->assertSame('name+partytest@gmail.com', \checkInput('name+partytest@gmail.com'));
+        $this->assertSame('+44 7123 456789', \checkInput('+44 7123 456789'));
+
+        $sanitised = \checkInput("<script>alert(1)</script><b>hi+there</b>\x00\x07\x1F=<>");
+        $this->assertStringNotContainsString('<script>', $sanitised);
+        $this->assertStringNotContainsString('<b>', $sanitised);
+        $this->assertStringNotContainsString('<', $sanitised);
+        $this->assertStringNotContainsString('>', $sanitised);
+        $this->assertStringNotContainsString('=', $sanitised);
+        $this->assertDoesNotMatchRegularExpression('/[\x00-\x1F]/', $sanitised);
+        $this->assertStringContainsString('hi+there', $sanitised);
+    }
 }

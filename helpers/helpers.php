@@ -150,7 +150,7 @@ if (!function_exists('view')) {
     {
         $normalizedPath = str_replace(['/', '\\'], '.', $path);
         $data = normalizeViewData($data);
-        if (isTestEnv()) {
+        if (isTestEnv() && in_array(PHP_SAPI, ['cli', 'phpdbg'], true)) {
             $GLOBALS['__testView'] = ['path' => $normalizedPath, 'data' => $data];
             return;
         }
@@ -375,7 +375,7 @@ function showError2(\Throwable $th, Logger $logger): ?string
 
 function showError($th): void
 {
-    if (isTestEnv()) {
+    if (isTestEnv() && in_array(PHP_SAPI, ['cli', 'phpdbg'], true)) {
         $GLOBALS['__testError'] = $th;
         return;
     }
@@ -481,7 +481,7 @@ function milliSeconds(): string
 
 function msgSuccess(int $code, mixed $msg, mixed $token = null): void
 {
-    if (isTestEnv()) {
+    if (isTestEnv() && in_array(PHP_SAPI, ['cli', 'phpdbg'], true)) {
         $GLOBALS['__testResponse'] = [
             'code' => $code,
             'message' => $msg,
@@ -530,7 +530,7 @@ function checkInput($data)
         // Emoji support: also keep Fitzpatrick skin-tone modifiers (U+1F3FB-1F3FF, category Sk),
         // the zero-width joiner (U+200D), variation selector-16 (U+FE0F) and keycap (U+20E3).
         // Without these, tones/ZWJ sequences are stripped and revert to the default emoji.
-        $data = preg_replace('/[^\p{L}\p{N}\p{P}\p{Z}\p{So}\p{Sc}\x{1F3FB}-\x{1F3FF}\x{200D}\x{FE0F}\x{20E3}]/u', '', $data);
+        $data = preg_replace('/[^\p{L}\p{N}\p{P}\p{Z}\p{So}\p{Sc}+\x{1F3FB}-\x{1F3FF}\x{200D}\x{FE0F}\x{20E3}]/u', '', $data);
 
         return $data;
     } else {
@@ -640,7 +640,7 @@ function old(string $key, $default = ''): mixed
  */
 function redirect(string $path): void
 {
-    if (isTestEnv()) {
+    if (isTestEnv() && in_array(PHP_SAPI, ['cli', 'phpdbg'], true)) {
         $GLOBALS['__testRedirect'] = $path;
         return;
     }

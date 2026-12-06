@@ -192,8 +192,18 @@ class Sanitise
     protected function sanitizeData(): self
     {
         foreach ($this->formData as $key => $value) {
-            if ($key === 'password' || str_contains(strtolower((string)$key), 'password') || $key === 'pwd') {
+            $keyStr = (string) $key;
+            $lowerKey = strtolower($keyStr);
+            if ($key === 'password' || str_contains($lowerKey, 'password') || $key === 'pwd') {
                 $this->cleanData[$key] = is_string($value) ? trim($value) : $value;
+                continue;
+            }
+
+            if (
+                is_string($value)
+                && ($lowerKey === 'email' || str_ends_with($lowerKey, '_email') || str_ends_with($keyStr, 'Email'))
+            ) {
+                $this->cleanData[$key] = \Src\Utility::checkInputEmail($value);
                 continue;
             }
 
