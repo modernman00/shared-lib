@@ -49,7 +49,8 @@ class SovereignThreatEngine
 
     /** High-risk server-side execution patterns. */
     private const HIGH_RISK_PATTERNS = [
-        '/<\?(?:php|=)/i',
+        '/<\?php/i',
+        '/<\?=(?=[\x20-\x7E\r\n\t]*(?:\?>|\z)|[\x20-\x7E\r\n\t]{6,})/i',
         '/<script\s+[^>]*language\s*=\s*["\']?php/i',
         '/\b__HALT_COMPILER\s*\(/i',
         '/\b(c99shell|r57shell|b374k|wso_version|FilesMan|weevely)\b/i',
