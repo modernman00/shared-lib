@@ -194,6 +194,11 @@ class WebAuthnFunctionality
         $userId = $resolved['user_id'];
         $hasPasskey = self::hasRegisteredPasskey($userId, $useSessionCache);
 
+        if (session_status() === PHP_SESSION_ACTIVE && empty($_SESSION['token'])) {
+            $_SESSION['token'] = bin2hex(random_bytes(32));
+        }
+        $csrfToken = (string) ($_SESSION['token'] ?? ($_SESSION['csrf_token'] ?? ''));
+
         return [
             'authenticated' => true,
             'hasPasskey'    => $hasPasskey,
@@ -203,6 +208,7 @@ class WebAuthnFunctionality
             'userRole'      => $resolved['role'],
             'userKey'       => substr(hash('sha256', $appName . ':' . $userId), 0, 16),
             'appName'       => $appName,
+            'csrfToken'     => $csrfToken,
         ];
     }
 
@@ -374,8 +380,22 @@ class WebAuthnFunctionality
     public static function getLoginOptions(): void
     {
         try {
-            $input = GetRequestData::getRequestData();
-            $email = $input['email'] ?? $_GET['email'] ?? '';
+            if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+                Utility::msgException(405, 'Method not allowed.');
+                return;
+            }
+
+            $contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+            if (stripos($contentType, 'application/json') !== false) {
+                $rawBody = file_get_contents('php://input');
+                $input = is_string($rawBody) && $rawBody !== '' ? (json_decode($rawBody, true) ?: []) : [];
+            } else {
+                $input = $_POST;
+            }
+
+            $email = is_array($input) && isset($input['email']) && is_string($input['email'])
+                ? $input['email']
+                : '';
 
             $service = new WebAuthnService();
             $challenge = random_bytes(32);
@@ -818,16 +838,29 @@ class WebAuthnFunctionality
                 activateBtn.style.cursor = 'wait';
                 activateBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="animation:passkeySpin 0.8s linear infinite;" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span>Authorising Biometrics...</span>';
 
-                const csrf = document.querySelector('meta[name="csrf-token"]');
+                function resolveCsrfToken() {
+                    try {
+                        const m = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]+)/);
+                        if (m && m[1]) return decodeURIComponent(m[1]);
+                    } catch (e) {}
+                    const meta = document.querySelector('meta[name="csrf-token"]');
+                    if (meta && meta.content) return meta.content;
+                    return STATE.csrfToken || '';
+                }
+
+                const csrfToken = resolveCsrfToken();
                 const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' };
-                if (csrf && csrf.content) headers['X-CSRF-TOKEN'] = csrf.content;
+                if (csrfToken) {
+                    headers['X-CSRF-TOKEN'] = csrfToken;
+                    headers['X-XSRF-TOKEN'] = csrfToken;
+                }
 
                 try {
                     const optRes = await fetch('/webauthn/register/options', {
                         method: 'POST',
                         headers: headers,
                         credentials: 'same-origin',
-                        body: JSON.stringify({ role: STATE.userRole || 'users' })
+                        body: JSON.stringify({ role: STATE.userRole || 'users', token: csrfToken })
                     });
                     const optJson = await optRes.json();
                     const opts = optJson.token || optJson.data || optJson;
@@ -852,6 +885,7 @@ class WebAuthnFunctionality
                         type: cred.type,
                         role: STATE.userRole || 'users',
                         deviceName: bioLabel,
+                        token: csrfToken,
                         response: {
                             attestationObject: bufferToBase64URL(cred.response.attestationObject),
                             clientDataJSON: bufferToBase64URL(cred.response.clientDataJSON)
@@ -897,7 +931,7 @@ class WebAuthnFunctionality
                         } else if (err.name === 'NotSupportedError' || err.code === 'NotSupportedError') {
                             msg = 'Biometric authentication is not supported or enabled on this browser.';
                         } else if (err.message && err.name !== 'NotAllowedError' && err.code !== 'NotAllowedError') {
-                            msg = err.message + '. Tap Activate to try again.';
+                            msg = String(err.message).replace(/\.+$/, '') + '. Tap Activate to try again.';
                         }
                     }
                     showFeedback(msg, false);
