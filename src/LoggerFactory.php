@@ -9,6 +9,7 @@ use Monolog\Handler\RotatingFileHandler;
 use Monolog\Handler\SymfonyMailerHandler;
 use Monolog\Level;
 use Monolog\Logger;
+use Src\Logging\ThrottledAlertHandler;
 use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mime\Email;
@@ -100,10 +101,12 @@ final class LoggerFactory
               ->subject('🚨 ' . strtoupper($_ENV['LOGGER_NAME']) . ' Error Alert')
               ->html('<p>An error happened. Check logs for details.</p>');
 
-            $emailHandler = new SymfonyMailerHandler($mailer, $email, $level);
+            // Alerts: Error and above by default (the old Debug default emailed every log line),
+            // and identical alerts are throttled to one per window with a suppressed count.
+            $emailHandler = new SymfonyMailerHandler($mailer, $email, ThrottledAlertHandler::resolveMinLevel($level));
             $emailHandler->setFormatter(new HtmlFormatter());
 
-            $logger->pushHandler($emailHandler);
+            $logger->pushHandler(new ThrottledAlertHandler($emailHandler));
         }
 
         self::$logger = $logger; // Cache the logger

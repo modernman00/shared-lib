@@ -59,6 +59,48 @@ class ErrorHandlerTest extends TestCase
         $this->assertSame(500, $decoded['code']);
     }
 
+    public function testHandleExceptionReturnsFriendlyMessageForRecaptchaFailuresInProduction(): void
+    {
+        ob_start();
+        ErrorHandler::handleException(new \Src\Exceptions\RecaptchaFailedException('Missing reCAPTCHA SiteKey'));
+        $output = ob_get_clean();
+
+        $decoded = json_decode((string) $output, true);
+        $this->assertIsArray($decoded);
+        $this->assertSame('error', $decoded['status']);
+        $this->assertSame(400, $decoded['code']);
+        $this->assertSame('Security verification failed. Please refresh the page and try again.', $decoded['message']);
+        $this->assertStringNotContainsString('SiteKey', $decoded['message']);
+        $this->assertStringNotContainsString('ErrorHandler.php', $decoded['message']);
+    }
+
+    public function testUtilityShowErrorReturnsFriendlyMessageForRecaptchaFailuresInProduction(): void
+    {
+        ob_start();
+        \Src\Utility::showError(new \Src\Exceptions\RecaptchaFailedException('Missing reCAPTCHA SiteKey'));
+        $output = ob_get_clean();
+
+        $decoded = json_decode((string) $output, true);
+        $this->assertIsArray($decoded);
+        $this->assertSame('error', $decoded['status']);
+        $this->assertSame(400, $decoded['code']);
+        $this->assertSame('Security verification failed. Please refresh the page and try again.', $decoded['message']);
+        $this->assertStringNotContainsString('SiteKey', $decoded['message']);
+    }
+
+    public function testUtilityShowErrorReturnsFriendlyMessageForRecaptchaBrokenInProduction(): void
+    {
+        ob_start();
+        \Src\Utility::showError(new \Src\Exceptions\RecaptchaBrokenException('Missing reCAPTCHA Enterprise configuration.'));
+        $output = ob_get_clean();
+
+        $decoded = json_decode((string) $output, true);
+        $this->assertIsArray($decoded);
+        $this->assertSame('error', $decoded['status']);
+        $this->assertSame(503, $decoded['code']);
+        $this->assertSame('Security check is temporarily unavailable. Please try again shortly.', $decoded['message']);
+    }
+
     // -----------------------------------------------------------------------
     // handleError — converts PHP native errors to ErrorException
     // -----------------------------------------------------------------------
