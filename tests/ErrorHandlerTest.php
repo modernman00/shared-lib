@@ -101,6 +101,29 @@ class ErrorHandlerTest extends TestCase
         $this->assertSame('Security check is temporarily unavailable. Please try again shortly.', $decoded['message']);
     }
 
+    public function testGlobalShowError2ReturnsFriendlyMessageForRecaptchaFailuresInProduction(): void
+    {
+        $prevAccept = $_SERVER['HTTP_ACCEPT'] ?? null;
+        $_SERVER['HTTP_ACCEPT'] = 'application/json';
+        try {
+            $logger = new \Monolog\Logger('t', [new \Monolog\Handler\NullHandler()]);
+            $output = showError2(new \Src\Exceptions\RecaptchaFailedException('Missing reCAPTCHA SiteKey'), $logger);
+        } finally {
+            if ($prevAccept === null) {
+                unset($_SERVER['HTTP_ACCEPT']);
+            } else {
+                $_SERVER['HTTP_ACCEPT'] = $prevAccept;
+            }
+        }
+
+        $decoded = json_decode((string) $output, true);
+        $this->assertIsArray($decoded);
+        $this->assertSame('error', $decoded['status']);
+        $this->assertSame(400, $decoded['code']);
+        $this->assertSame('Security verification failed. Please refresh the page and try again.', $decoded['message']);
+        $this->assertStringNotContainsString('SiteKey', $decoded['message']);
+    }
+
     // -----------------------------------------------------------------------
     // handleError — converts PHP native errors to ErrorException
     // -----------------------------------------------------------------------

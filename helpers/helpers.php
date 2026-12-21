@@ -328,11 +328,15 @@ function showError2(\Throwable $th, Logger $logger): ?string
     }
 
     // 5. Prepare a nice message for the user or developer
-    $errorMessage = $th instanceof \Src\Exceptions\HttpException
-        ? $th->getMessage()
-        : ($isLocal
-            ? "Error on line {$th->getLine()} in {$th->getFile()}: {$th->getMessage()}"
-            : 'An unexpected error occurred.');
+    $errorMessage = match (true) {
+        $th instanceof \Src\Exceptions\HttpException => $th->getMessage(),
+        $th instanceof \Src\Exceptions\RecaptchaFailedException,
+        $th instanceof \Src\Exceptions\CaptchaVerificationException => 'Security verification failed. Please refresh the page and try again.',
+        $th instanceof \Src\Exceptions\RecaptchaCheatingException => 'We could not verify this request. Please refresh the page and try again.',
+        $th instanceof \Src\Exceptions\RecaptchaBrokenException => 'Security check is temporarily unavailable. Please try again shortly.',
+        $isLocal => "Error on line {$th->getLine()} in {$th->getFile()}: {$th->getMessage()}",
+        default => 'An unexpected error occurred.',
+    };
 
     // 6. Return or display the JSON/HTML error message
     $isApi = false;
