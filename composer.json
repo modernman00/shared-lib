@@ -27,7 +27,7 @@
   ],
   "require": {
     "eftec/bladeone": "^4.18",
-    "phpmailer/phpmailer": "^6.9",
+    "phpmailer/phpmailer": "^6.9 || ^7.4",
     "symfony/rate-limiter": "^7.2.0",
     "intervention/image": "^3.11",
     "cloudmersive/cloudmersive_virusscan_api_client": "^3.1",
